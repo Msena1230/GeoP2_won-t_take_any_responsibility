@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Geography TZ2 Mastery - Level 7 Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #070913;
+            --surface-color: rgba(18, 24, 43, 0.6);
+            --primary-color: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.5);
+            --accent-color: #22d3ee;
+            --accent-glow: rgba(34, 211, 238, 0.5);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --card-radius: 1.25rem;
+            --gradient-1: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Outfit', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(34, 211, 238, 0.15), transparent 25%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 { font-weight: 800; line-height: 1.2; }
+        .highlight { color: var(--accent-color); font-weight: 700; }
+
+        header { text-align: center; padding: 4rem 1rem 2rem; position: relative; }
+        header h1 {
+            font-size: 3.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+            text-shadow: 0 0 40px rgba(168, 85, 247, 0.4);
+        }
+        header p { color: var(--text-muted); font-size: 1.2rem; font-weight: 300; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 1rem 4rem; }
+
+        /* Modern Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 1rem;
+            z-index: 100;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            white-space: nowrap;
+            text-align: center;
+            padding: 0.85rem 1.5rem;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        .tab-btn:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.05); }
+        .tab-btn.active { background: var(--primary-color); color: #fff; box-shadow: 0 0 20px var(--primary-glow); }
+
+        .tab-content { display: none; animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(20px); }
+        .tab-content.active { display: block; }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* Glassmorphism Cards */
+        .card {
+            background: var(--surface-color);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--card-radius);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+        .card-header { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); }
+        .card-header h2 { font-size: 1.8rem; color: #fff; }
+
+        ul.premium-list { list-style: none; }
+        ul.premium-list > li { position: relative; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+        ul.premium-list > li::before { content: '▹'; position: absolute; left: 0; color: var(--accent-color); font-weight: bold; }
+
+        /* Logic Chains */
+        .logic-grid { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
+        .logic-box {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            position: relative;
+        }
+        .logic-box::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--gradient-1); border-radius: 1rem 0 0 1rem;
+        }
+        .logic-box h3 { color: var(--accent-color); margin-bottom: 1rem; font-size: 1.1rem; }
+        
+        .logic-flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logic-step {
+            background: rgba(255,255,255,0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .logic-arrow { color: var(--primary-color); font-weight: 800; }
+
+        /* Case Studies - Vertical Stack */
+        .cs-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+        .cs-card {
+            background: linear-gradient(180deg, rgba(30,41,59,0.5) 0%, rgba(15,23,42,0.8) 100%);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+        .cs-card h3 {
+            color: #fff; font-size: 1.4rem; margin-bottom: 1rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .cs-badge {
+            font-size: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 1rem;
+            background: rgba(99, 102, 241, 0.2); color: #818cf8; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .cs-content { font-size: 0.95rem; color: var(--text-muted); }
+        .cs-stat {
+            margin-top: 1.2rem; padding: 1rem; background: rgba(34, 211, 238, 0.1);
+            border-left: 3px solid var(--accent-color); border-radius: 0 0.5rem 0.5rem 0;
+            color: #e0f2fe; font-weight: 600; font-size: 0.9rem;
+        }
+
+        /* Q&A Structure */
+        details {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            margin-bottom: 1.25rem;
+            transition: all 0.3s ease;
+        }
+        details[open] { border-color: var(--primary-color); background: rgba(15, 23, 42, 0.8); }
+        summary {
+            padding: 1.5rem; cursor: pointer; font-weight: 600; list-style: none;
+            display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 1.05rem;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '＋'; font-size: 1.2rem; color: var(--primary-color); }
+        details[open] summary::after { transform: rotate(45deg); color: var(--accent-color); }
+        .qa-body { padding: 0 1.5rem 1.5rem; }
+        .qa-section { margin-bottom: 1.5rem; }
+        .qa-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-color); margin-bottom: 0.5rem; font-weight: 700; }
+        .ideal-answer {
+            background: rgba(34, 197, 94, 0.1); border-left: 3px solid #22c55e;
+            padding: 1.2rem; border-radius: 0 0.5rem 0.5rem 0; margin-bottom: 1rem; color: #f0fdf4; font-size: 0.95rem;
+        }
+        .alt-answers { background: rgba(99, 102, 241, 0.1); border-radius: 0.5rem; padding: 1.2rem; }
+        .alt-answers ul { padding-left: 1.2rem; color: #e0e7ff; font-size: 0.9rem; }
+        .ja-text { border-top: 1px dashed rgba(255,255,255,0.1); margin-top: 1rem; padding-top: 1rem; color: #94a3b8; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>IB Geo TZ2 Mastery</h1>
+        <p>Complete English Edition with Full Ideal Answers</p>
+    </header>
+
+    <main class="container">
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('tab1')">1. Logic Chains</button>
+            <button class="tab-btn" onclick="switchTab('tab2')">2. Case Studies</button>
+            <button class="tab-btn" onclick="switchTab('tab3')">3. Past Papers DB</button>
+            <button class="tab-btn" onclick="switchTab('tab4')">4. Predictions</button>
+        </div>
+
+        <!-- Tab 1: Logic Chains -->
+        <section id="tab1" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h2>🔗 Essential Logic Chains</h2>
+                </div>
+                <p style="color: var(--text-muted);">Memorize these cause-and-effect sequences. You must be able to link the first step to the final outcome smoothly in your essays.</p>
+                
+                <div class="logic-grid">
+                    <!-- Chains Array -->
+                    <div class="logic-box">
+                        <h3>1. Demographic Dividend (Economic Benefit)</h3>
+                        <div class="logic-flow">
+                            <span class="logic-step">Falling Fertility Rate</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Lower Youth Dependency Ratio</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">More Women in Workforce</span><span class="logic-arrow">→</span>
+                            <span class="logic-step" style="border-color: #22d3ee;">Rapid Economic Growth</span>
+                        </div>
+                    </div>
+                    
+                    <div class="logic-box">
+                        <h3>2. Ageing Population (Economic Burden)</h3>
+                        <div class="logic-flow">
+                            <span class="logic-step">Increased Life Expectancy</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Higher Old-Age Dependency Ratio</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Increased Healthcare/Pension Costs</span><span class="logic-arrow">→</span>
+                            <span class="logic-step" style="border-color: #22d3ee;">Higher Tax Burden & Slower Economy</span>
+                        </div>
+                    </div>
+
+                    <div class="logic-box">
+                        <h3>3. Forced Migration & Human Trafficking</h3>
+                        <div class="logic-flow">
+                            <span class="logic-step">Political Instability / Poverty</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Desperation to Migrate</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Reliance on Smugglers</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Exploitation / Debt Bondage</span><span class="logic-arrow">→</span>
+                            <span class="logic-step" style="border-color: #22d3ee;">Human Trafficking</span>
+                        </div>
+                    </div>
+
+                    <div class="logic-box">
+                        <h3>4. Ice-Albedo Feedback Loop (Positive Feedback)</h3>
+                        <div class="logic-flow">
+                            <span class="logic-step">Anthropogenic GHG Emissions</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Global Temperature Rise</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Melting of Polar Ice/Cryosphere</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Decreased Surface Albedo</span><span class="logic-arrow">→</span>
+                            <span class="logic-step" style="border-color: #22d3ee;">More Heat Absorbed (Further Warming)</span>
+                        </div>
+                    </div>
+
+                    <div class="logic-box">
+                        <h3>5. Permafrost Melting (Positive Feedback)</h3>
+                        <div class="logic-flow">
+                            <span class="logic-step">Global Temperature Rise</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Thawing of Tundra Permafrost</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Release of Trapped Methane (CH4)</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Enhanced Greenhouse Effect</span><span class="logic-arrow">→</span>
+                            <span class="logic-step" style="border-color: #22d3ee;">Further Warming</span>
+                        </div>
+                    </div>
+
+                    <div class="logic-box">
+                        <h3>6. Ocean Acidification</h3>
+                        <div class="logic-flow">
+                            <span class="logic-step">Increased Atmospheric CO2</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Higher CO2 Absorption by Oceans</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Lower Ocean pH (More Acidic)</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Coral Bleaching / Shell Degradation</span><span class="logic-arrow">→</span>
+                            <span class="logic-step" style="border-color: #22d3ee;">Loss of Marine Biodiversity</span>
+                        </div>
+                    </div>
+
+                    <div class="logic-box">
+                        <h3>7. WEF Nexus & Changing Diets</h3>
+                        <div class="logic-flow">
+                            <span class="logic-step">Rising Middle Class (e.g. NICs)</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Nutrition Transition (More Meat/Dairy)</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Massive Increase in Virtual Water Demand for Feed</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Groundwater Depletion & Energy for Pumping</span><span class="logic-arrow">→</span>
+                            <span class="logic-step" style="border-color: #22d3ee;">Water & Food Insecurity</span>
+                        </div>
+                    </div>
+
+                    <div class="logic-box">
+                        <h3>8. Circular Economy</h3>
+                        <div class="logic-flow">
+                            <span class="logic-step">Design for Longevity</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Cradle-to-Cradle Model</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">E-waste Recycling / Urban Mining</span><span class="logic-arrow">→</span>
+                            <span class="logic-step">Reduced Virgin Resource Extraction</span><span class="logic-arrow">→</span>
+                            <span class="logic-step" style="border-color: #22d3ee;">Lower Ecological Footprint</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: Case Studies -->
+        <section id="tab2" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>🌍 Universal Case Studies (Vertical Layout)</h2>
+                </div>
+                
+                <div class="cs-grid">
+                    <!-- China -->
+                    <div class="cs-card">
+                        <h3>🇨🇳 China <span class="cs-badge">Unit 1, 2, 3</span></h3>
+                        <div class="cs-content">
+                            <ul class="premium-list">
+                                <li><strong>Context:</strong> The world's second most populous country experiencing rapid economic growth, making it a perfect example for demographic shifts and the WEF Nexus.</li>
+                                <li><strong>Driver:</strong> The shift from the restrictive One-Child Policy (1979-2015) to the current Three-Child Policy, alongside massive industrialization.</li>
+                                <li><strong>Impact:</strong> Rapidly ageing population leading to future labor shortages. Simultaneously, China is the world's largest GHG emitter but also the global leader in renewable energy investment.</li>
+                            </ul>
+                        </div>
+                        <div class="cs-stat">
+                            📊 Stat: Population officially started declining in 2022. Over 14% of the population is 65+. Accounts for ~40% of global installed solar capacity.
+                        </div>
+                    </div>
+
+                    <!-- Kiribati -->
+                    <div class="cs-card">
+                        <h3>🇰🇮 Kiribati <span class="cs-badge">Unit 1, 2</span></h3>
+                        <div class="cs-content">
+                            <ul class="premium-list">
+                                <li><strong>Context:</strong> A low-lying Pacific Island nation demonstrating extreme vulnerability to global climate change.</li>
+                                <li><strong>Driver:</strong> Anthropogenic global warming causing thermal expansion of oceans and melting ice caps, leading to sea-level rise.</li>
+                                <li><strong>Impact:</strong> Saltwater intrusion into freshwater aquifers (destroying crops and drinking water). The government has purchased land in Fiji for "Migration with Dignity," creating climate refugees.</li>
+                            </ul>
+                        </div>
+                        <div class="cs-stat">
+                            📊 Stat: Average elevation is only 2 meters above sea level. Projected to be largely uninhabitable by 2100.
+                        </div>
+                    </div>
+
+                    <!-- Switzerland -->
+                    <div class="cs-card">
+                        <h3>🇨🇭 Switzerland <span class="cs-badge">Unit 3</span></h3>
+                        <div class="cs-content">
+                            <ul class="premium-list">
+                                <li><strong>Context:</strong> A High-Income Country (HIC) with a high Ecological Footprint but world-leading sustainability and circular economy initiatives.</li>
+                                <li><strong>Driver:</strong> Strict government environmental regulations, high public awareness, and investment in infrastructure.</li>
+                                <li><strong>Impact:</strong> Implementation of a "Zero Landfill" policy and heavy reliance on clean domestic energy sources, drastically reducing reliance on virgin resource extraction.</li>
+                            </ul>
+                        </div>
+                        <div class="cs-stat">
+                            📊 Stat: Achieves over 80% recycling rate for PET bottles and glass. Approximately 60% of domestic electricity is generated via hydropower.
+                        </div>
+                    </div>
+
+                    <!-- Nigeria -->
+                    <div class="cs-card">
+                        <h3>🇳🇬 Nigeria (Lagos) <span class="cs-badge">Unit 1</span></h3>
+                        <div class="cs-content">
+                            <ul class="premium-list">
+                                <li><strong>Context:</strong> Africa's largest economy experiencing explosive population growth and rapid urbanization.</li>
+                                <li><strong>Driver:</strong> Consistently high Total Fertility Rates (TFR) combined with massive rural-to-urban migration driven by economic opportunities.</li>
+                                <li><strong>Impact:</strong> Potential for a massive demographic dividend if jobs are created. Currently facing challenges like the expansion of slums (e.g., Makoko), severe infrastructure strain, and youth unemployment.</li>
+                            </ul>
+                        </div>
+                        <div class="cs-stat">
+                            📊 Stat: Projected to exceed 400 million people by 2050 (becoming the world's 3rd most populous country). Lagos grows by roughly 600,000 people annually.
+                        </div>
+                    </div>
+
+                    <!-- UAE -->
+                    <div class="cs-card">
+                        <h3>🇦🇪 United Arab Emirates <span class="cs-badge">Unit 1</span></h3>
+                        <div class="cs-content">
+                            <ul class="premium-list">
+                                <li><strong>Context:</strong> A Middle Eastern nation with one of the most highly skewed population pyramids globally (massive surplus of working-age males).</li>
+                                <li><strong>Driver:</strong> The Kafala sponsorship system attracting millions of low-skilled economic migrants from South Asia (India, Bangladesh, Pakistan) for construction and domestic work.</li>
+                                <li><strong>Impact:</strong> Massive outflow of remittances boosting the economies of source countries. However, it raises significant human rights concerns, including risks of forced labor, passport confiscation, and poor living conditions.</li>
+                            </ul>
+                        </div>
+                        <div class="cs-stat">
+                            📊 Stat: Expatriates (foreign workers) make up approximately 88% of the total UAE population.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: Past Papers DB -->
+        <section id="tab3" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>📝 Written Ideal Answers Database</h2>
+                </div>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                    Here are fully written "Ideal Answers" based strictly on the markschemes. Instead of raw marking instructions, these are formulated exactly how you should write them in the exam to secure maximum marks.
+                </p>
+                <div id="qa-container">
+
+            <details>
+                <summary>(a) Describe the pattern of average family sizes shown on the map.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            marks
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>マーク
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Highest in [south/southwest/southeast]</li><li>Lowest in the northeast</li><li>Increases from north to south</li><li>Allow reference to anomalies e.g. Utah 3.58/ Idaho 3.20</li><li>NB Two elements of pattern plus valid quantification is required for full marks.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>[南/南西/南東]で最も高い</li><li>北東部で最も低い</li><li>北から南に向かって増加します</li><li>異常への参照を許可します。ユタ 3.58/ アイダホ 3.20</li><li>注意: 満点を獲得するには、パターンの 2 つの要素と有効な数量化が必要です。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two reasons for the global trend towards smaller family sizes.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            For example, Cost of living/cost of raising children , high cost of education, healthcare, housing, and childcare are deterrents to having large families .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>たとえば、生活費や子育て費、高額な教育費、医療費、住宅費、保育費などが大家族を持つことの妨げになっています。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Financial insecurity people are concerned about providing for larger families</li><li>Both parents often work leaving less time and resources for large families</li><li>Increased urbanisation living space is limited and expensive</li><li>Increased female education/careers educated career women tend to marry later and have</li><li>fewer children</li><li>Access to/awareness of contraception easier access/awareness enable the</li><li>planning/limitation of family size</li><li>Government policies some countries promote smaller families</li><li>Prioritisation of quality of life career goals, and personal freedom over large families.</li><li>Delayed marriage/childbirth fewer reproductive years</li><li>Reduced influence of religion/tradition norms encouraging large families are weaker</li><li>Lower infant mortality parents no longer feel the need to have many children</li><li>Social care/pensions reduce dependence on children for old-age care</li><li>Changing economic structure – move from agriculture to manufacturing/tertiary means</li><li>fewer children are needed to work on farms</li><li>– 6 –</li><li>8825 – 5304M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>経済的に不安のある人々は、大家族を養うことに懸念を抱いている</li><li>両親は共働きであることが多く、大家族の場合は時間とリソースが少なくなります</li><li>都市化が進むと居住空間は限られ、高価になる</li><li>女性の教育/キャリア教育の増加 キャリア女性は晩婚化、長寿化する傾向にある</li><li>子どもの数が減った</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two ways in which an anti-natalist policy can be implemented.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            implementation of an anti-natalist policy. For example, Through education and access to contraception governments can ensure that healthcare facilities and schools offer family planning services
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>反出生主義政策の実施。たとえば、教育と避妊薬へのアクセスを通じて、政府は医療施設や学校が家族計画サービスを提供できるようにすることができます。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Financial penalties for large families reduce welfare payments after a certain number</li><li>of children/fines/taxes if go above child limit</li><li>Rewards for small families offering benefits, tax reductions, cash for couples with one</li><li>or two children</li><li>Promote female education Educated women tend to marry later</li><li>Encourage career opportunities for women work opportunities and gender equality</li><li>delay childbirth</li><li>Set limits on family size/identified regulation e.g. “One-Child Policy”/ forced abortions</li><li>Raise the legal age/require permission for marriage reduces the number of</li><li>childbearing years</li><li>Use media to promote small family norms can highlight the advantages of smaller</li><li>families</li><li>Better maternal and child health services When parents are confident their children will</li><li>survive, they have fewer</li><li>Access to legal abortion/sterilization services helps control unwanted pregnancies</li><li>– 7 –</li><li>8825 – 5304M</li><li>2.</li><li>Global climate — vulnerability and resilience</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>大家族に対する経済的罰則により、一定の人数を超えると生活保護の支払いが減額される</li><li>子供の制限を超えた場合の子供の数/罰金/税金</li><li>少人数の家族向けの特典として、福利厚生、減税、家族がいるカップル向けの現金を提供</li><li>または子供2人</li><li>女性の教育を促進する 教育を受けた女性は晩婚化する傾向がある</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) Outline the origin of short-wave radiation and long-wave radiation.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Short wave radiation is emitted from the sun (incoming solar insolation) . Long wave radiation originates from the Earth's surface and the atmosphere .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>短波放射は太陽から放出されます（入射日射）。長波放射は地球の表面と大気から発生します。
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two ways in which human activity is increasing methane in the atmosphere. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            methane For example, Increased cattle ranching/livestock farming leads to more release of gas by rumination/digestion .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>メタン たとえば、牛の放牧や牧畜が増加すると、反芻や消化によるガスの放出が増加します。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Increased impact of humans on climate/climate change/Enhanced Greenhouse Effect leading</li><li>to melting of permafrost methane in organic matter released</li><li>Increased rice cultivation in paddy fields microbes break down organic matter and release</li><li>methane</li><li>Poor management of increased amounts of manure anaerobic decomposition animal waste</li><li>releases methane</li><li>Oil, natural gas and Coal extraction methane leaks occur during drilling/ mining/processing/</li><li>transport</li><li>Fuel combustion from increased car ownership/demand for energy methane escapes</li><li>unburned during fossil fuel combustion</li><li>Growth of landfills anaerobic decomposition of organic waste produces methane</li><li>More burning of forests and crop residues incomplete combustion of organic material</li><li>releases methane</li><li>Increased deforestation causing release of methane by microbes – in exposed/waterlogged</li><li>deforested soils methane results from breakdown of organic matter or loss of bacteria that act</li><li>as methane sink</li><li>NB: Needs to address increase in reason or explanation for 2 marks.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>人間が気候に及ぼす影響の増大/気候変動/温室効果の増大が主導</li><li>永久凍土の有機物中のメタンが溶けて放出される</li><li>水田で稲作が増えると微生物が有機物を分解して放出する</li><li>メタン</li><li>増加した肥料嫌気性分解動物排泄物の管理が不十分</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two ways in which climate change may impact ocean transport. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            For example, Melting Arctic sea ice makes shorter polar shipping routes saving time/money
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>たとえば、北極の海氷が溶けると極地の輸送ルートが短くなり、時間とコストが節約されます。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Sea level rise – higher sea levels can flood ports/docks – higher costs of maintenance</li><li>Extreme weather/ hurricanes at sea – disrupt shipping routes, damage vessels, close</li><li>ports, rough seas increase fuel/insurance costs</li><li>Changes in ocean currents/accelerate or weaken currents – disrupt transport</li><li>routes/increase or decrease costs</li><li>Introduction of environmental controls – emission controls/cleaner fuels can increase</li><li>costs</li><li>– 8 –</li><li>8825 – 5304M</li><li>3.</li><li>Global resource consumption and security</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>海面上昇 – 海面上昇により港/ドックが浸水する可能性 – 維持費の増加</li><li>海上の異常気象/ハリケーン - 輸送ルートの混乱、船舶の損傷、閉鎖</li><li>港湾、荒波により燃料費や保険費が増加</li><li>海流の変化/海流の加速または弱まり – 輸送の混乱</li><li>ルート/コストの増減</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) Describe the relationship between Human Development Index (HDI) ranking and ecological footprint.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            full marks.
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>満点。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>There is a positive relationship/ as HDI increases, ecological footprint increases</li><li>The relationship is strong.</li><li>There is a cluster around the ‘middle’ values, such as Panama which has around 0.8 HDI</li><li>and 3gha for ecological footprint.</li><li>The USA can be considered an anomaly, with a disproportionately high ecological footprint of</li><li>almost 8gha.</li><li>NB. Two elements of pattern plus valid quantification required for full marks.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>正の関係がある / HDI が増加すると、生態学的フットプリントが増加する</li><li>関係は強いです。</li><li>HDI が約 0.8 のパナマなど、「中間」値の周囲にクラスターがあります。</li><li>エコロジカル・フットプリントの場合は 3gha。</li><li>米国は、生態学的フットプリントが不釣り合いに高く、異常であると考えられます。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two political reasons why some countries have difficulty reducing their ecological footprint. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            ecological footprint. For example, Countries may have other priorities such as industrial development/job creation and therefore the government will not invest in recycling schemes/conservation or reduction of fuel .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>生態学的フットプリント。たとえば、各国には産業開発/雇用創出などの他の優先事項があるため、政府はリサイクル計画/燃料の節約または削減に投資しない可能性があります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Dependency on fossil fuels countries that rely on fossil fuels find it difficult to limit these</li><li>industries</li><li>Political opposition/perceptions/short term thinking – politicians focus on economic gains</li><li>(to get votes) or reputations</li><li>Inequality between nations – LICs say rich nations have produced the problem/they want</li><li>to develop to support their population, rich nations dump waste on LICs</li><li>Weak government enforcement/guidance/corruption – laws not enforced/developed,</li><li>pollution and overuse continue</li><li>Influence of powerful industries/corporations – pressurize government to weaken/delay</li><li>regulations</li><li>Lack of international support/collaboration – some countries lack funds/technology to</li><li>implement green policies and rely on assistance</li><li>Public opinion/ perspectives/resistance – voters oppose green policies for</li><li>political/economic reasons.</li><li>Administrative problems governments have difficulty in, cannot afford to implement</li><li>strategies, find difficulty applying strategies to large populations</li><li>– 9 –</li><li>8825 – 5304M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>化石燃料への依存 化石燃料に依存している国は、これらを制限することが困難であると考えています。</li><li>産業</li><li>政治的反対/認識/短期的な考え方 - 政治家は経済的利益に焦点を当てています</li><li>（票を獲得するため）または評判</li><li>国家間の不平等 – LICは、裕福な国々が問題を生み出している/彼らが望んでいると述べている</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two ways in which changes to energy pathways can improve national energy security. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            of national energy security. For example, Diversity of energy supply improve energy security if there is disruption to a specific source, such as oil or other fossil fuels . Possibilities of changes to energy pathways include:
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>国家のエネルギー安全保障。たとえば、石油やその他の化石燃料など、特定の供給源に混乱が生じた場合でも、エネルギー供給の多様性によりエネルギー安全保障が向上します。エネルギー経路の変化の可能性としては、次のようなものがあります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Reduce reliance on imported energy/improve domestic production – lower risk to</li><li>geopolitical tensions/conflict</li><li>Improve resilience to natural disasters/climate change – shift to renewables,</li><li>decentralization of production to continue production if one area is impacted</li><li>Improve infrastructure/technology – build new/modernize grids, production and storage to</li><li>improve reliability, smart grids and battery storage balance supply and demand</li><li>Greater national energy efficiency – improve efficiency of national grids e.g. smart grids,</li><li>require low efficiency older production plants</li><li>Political partnerships / trade deals – gives geopolitical stability as nations have shared</li><li>interests</li><li>Invest in renewable energy – less exposed to swings in price/more price stable</li><li>– 10 –</li><li>8825 – 5304M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>輸入エネルギーへの依存を減らし国内生産を改善 – リスクを低減</li><li>地政学的緊張/紛争</li><li>自然災害/気候変動に対する回復力の向上 – 再生可能エネルギーへの移行、</li><li>1つの地域が影響を受けた場合でも生産を継続するための生産の分散化</li><li>インフラストラクチャ/テクノロジーの改善 – グリッド、生産、ストレージを新規構築/最新化して、</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) (i) Estimate the population of New York in 2000. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            17-18 (million) (ii) Identify the city with the fastest growth rate between 2000 and 2020. Shanghai
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>17-18 (百万) (ii) 2000 年から 2020 年の間に最も急速な成長率を示した都市を特定します。上海
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Explain two positive consequences for individuals resulting from the growth of megacities. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            for development or exemplification linked to growth of megacities. Reference to individual can be in consequence or development For example, Opportunity for further education as a large city supports a variety of universities and colleges
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>大都市の成長に関連した開発または例示のため。個人への言及は結果や発展につながる可能性があります。たとえば、大都市がさまざまな大学をサポートしているため、さらなる教育の機会が得られます。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Increased employment/salary opportunities - as a growing city attracts</li><li>new businesses.</li><li>Higher wages/income - concentration of industries in megacities increases competition for labour.</li><li>Housing opportunities – growth of rental markets for people/development of transit-orientated</li><li>developments to reduce transport costs.</li><li>More cultural opportunities – growing cities attract migrants from many different locations and</li><li>cultures.</li><li>Access to specialised services – concentration of population supports wide range e.g. healthcare.</li><li>Access to leisure activities – megacities have wide variety of entertainment options.</li><li>Greater social mobility – greater opportunities due to educational and employment options.</li><li>Access to knowledge transfer and networking – concentration of professional networks in</li><li>megacities.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>雇用/給与の機会の増加 - 成長する都市の誘致に伴い</li><li>新しいビジネス。</li><li>賃金/収入の増加 - 大都市への産業の集中により、労働力をめぐる競争が激化します。</li><li>住宅の機会 – 人々の賃貸市場の成長/交通中心の都市の発展</li><li>輸送コストを削減するための開発。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two reasons why fertility rates often decline when economic growth occurs.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, the fertility rate. For example, Increased cost of living more difficult to afford large families so fertility rate declines
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>それぞれの出生率。たとえば、生活費の増加により大家族に余裕を持たせることが難しくなり、出生率が低下する
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Economic growth is often associated with a change from rural to urban society – the value of</li><li>children changes as they become an economic burden, so fertility rates decline.</li><li>More education for women – delays marriage/childbirth.</li><li>Better health care/reduced child mortality rates – fewer replacement births.</li><li>Changing status of women – women have more freedom and rights, thus giving them more</li><li>decision-making powers.</li><li>Career opportunities for women – have fewer children to pursue carer goals.</li><li>Greater access to family planning – information and services.</li><li>Changing economy – shift from agriculture decreases benefit of lots of children.</li><li>– 6 –</li><li>2225 – 5307M</li><li>2.</li><li>Global climate — vulnerability and resilience</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>経済成長は多くの場合、農村社会から都市社会への変化と関連しています。</li><li>子どもが経済的負担になると変化するため、出生率は低下します。</li><li>女性へのさらなる教育 – 結婚/出産の遅れ。</li><li>医療の改善/乳児死亡率の減少 – 代替出産の減少。</li><li>女性の地位の変化 – 女性にはより多くの自由と権利が与えられ、より多くの権利が与えられます</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) Outline what is meant by the term “enhanced greenhouse effect”.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Process whereby human/anthropogenic activities such as the burning of fossil fuels/methane from cattle have increased the concentration of greenhouse gases to trap more heat/long wave radiation in the earth's atmosphere .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>化石燃料や牛からのメタンの燃焼など、人間や人為的活動によって温室効果ガスの濃度が増加し、地球の大気中により多くの熱や長波放射が閉じ込められる過程。
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two ways in which human activity has changed terrestrial albedo.      </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Looking for answers that comment on the reflection of sunlight by Earth’s surface - accept land and oceans but not atmosphere In each case, albedo and for explanation/exemplification of the change in albedo Increasing temperatures due to climate change melt snow and ice which reduces the albedo – darker ocean surfaces are uncovered which absorbs more sunlight . Deforestation removes trees which generally have a low albedo – exposed soil and grass are lighter surfaces and reflect more sunlight . Use of land for agriculture can alter the albedo of an area – cropland reflects more light than most natural surfaces/replacing grassland with crops gives reflective bare soil between crops . Use of land for urbanisation often decreases albedo – urban areas have dark surfaces/asphalt/concrete which absorb more light than natural surfaces . Desertification removes vegetation which absorbs light and has a lower albedo – exposed lighter soils are more reflective and have a higher albedo .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>地球の表面による太陽光の反射についてコメントする回答を探しています - 陸地と海洋は受け入れますが、大気は受け入れません それぞれの場合において、アルベドとアルベドの変化の説明/例示を求めます 気候変動による気温の上昇により、雪と氷が溶けてアルベドが減少します - より多くの太陽光を吸収する暗い海の表面が露出します。森林伐採により、一般的にアルベドが低い木が除去されます。露出した土壌や草は表面が明るく、より多くの太陽光を反射します。農地を農業に利用すると、その地域のアルベドが変化する可能性があります。農地はほとんどの自然表面よりも多くの光を反射します。草地を作物に置き換えると、作物の間に反射する裸の土壌が生じます。都市化のための土地利用はアルベドを減少させることがよくあります。都市部には自然の表面よりも多くの光を吸収する暗い表面/アスファルト/コンクリートがあります。砂漠化により、光を吸収しアルベドが低い植生が除去されます。露出した明るい土壌は反射率が高く、アルベドが高くなります。
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two ways in which globalization has led to a change in greenhouse gas emissions.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, emissions for explanation/exemplification that identifies the nature of the change Responses could explain ways that globalization lead to increase or ways it decreases the emission of greenhouse gases. Credit ways which cause an increase in greenhouse gas emissions as well as those which cause a decrease in greenhouse gas emissions. Possible ways which globalization can lead to an increase in greenhouse gas emission include:
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>それぞれの場合において、変化の性質を特定する説明/例示のための排出量 回答は、グローバル化がどのように温室効果ガス排出量の増加につながるか、またはどのように減少するかを説明することができます。温室効果ガス排出量の増加を引き起こすクレジット方法と、温室効果ガス排出量の減少を引き起こすクレジット方法。グローバリゼーションが温室効果ガス排出量の増加につながる可能性のある方法は次のとおりです。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Increased international migration/travel due to globalized and interconnectedness</li><li>of countries.</li><li>urbanization and changing population structure led to increased consumption</li><li>of domestic energy emissions of more GHGs.</li><li>Enhanced globalized trade in goods in goods and services lead to increased emissions of</li><li>GHGs e.g., the use of refrigerated vehicles to transport imported flowers.</li><li>Globalized supply chains lead to increased transportation of goods over longer distances</li><li>resulting in higher emissions of GHGs resulting from shipping, airfreight, trucking of</li><li>globalized products.</li><li>Rising incomes/economic growth in some countries – increased consumption.</li><li>Globalised agriculture/increased demand for agricultural products – drives deforestation</li><li>which releases stored carbon dioxide.</li><li>– 7 –</li><li>2225 – 5307M</li><li>Possible ways in which globalization can lead to a reduction in greenhouse gas emission</li><li>include:</li><li>Stringent environmental regulations monitored by multi-lateral organizations in a globalized</li><li>world, reduce emissions /encourage more use of cleaner energy technologies etc.</li><li>Signing of international agreements and treaties that commit countries to reduce the</li><li>emission of GHGs.</li><li>Globalization facilitates international technology and knowledge transfer for the use of</li><li>cleaner/more efficient energy resources e.g. FDI - reduce the emission of GHGs - use of</li><li>technology requires less transport through online meetings and work from home.</li><li>Global communication increase – global media raises awareness.</li><li>– 8 –</li><li>2225 – 5307M</li><li>3.</li><li>Global resource consumption and security</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>グローバル化と相互接続による国際的な移住/旅行の増加</li><li>国の。</li><li>都市化と人口構造の変化により消費が増加</li><li>国内のエネルギー排出量のうち、より多くの温室効果ガスが排出されます。</li><li>グローバル化した物品やサービスの貿易の強化は、</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) Describe the distribution of areas of food emergency in Ethiopia.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            band across the south of the country
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>国の南部のバンド
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>smaller area in north</li><li>two clusters</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>北の小さなエリア</li><li>2つのクラスター</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Explain how two different factors may reduce the food security of a country. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, explanation/exemplification of the reduction to food security. For example, Climate change causes extreme weather which damages crops and reduces yields . Other factors include:
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>それぞれの場合において、食料安全保障への影響の説明/例示。たとえば、気候変動は異常気象を引き起こし、作物にダメージを与え、収量を減少させます。その他の要因には次のようなものがあります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Conflict reduces production – disruption of agriculture/destruction of crops/loss of</li><li>workforce/diversion of food</li><li>Trade policies and restrictions/tariffs – disrupt global markets and limit access to food</li><li>Natural disasters such as earthquakes etc. -destroy agricultural land/crops/infrastructure</li><li>Population growth – put pressure on production</li><li>Unsustainable agricultural practices/land degradation – causes soil erosion/reduces amount</li><li>of good land for agriculture</li><li>Price volatility – makes food unaffordable</li><li>Recession/economic shocks – leads to job loss which impacts ability to access food</li><li>Lack of investment in agriculture – hampers productivity</li><li>Poor infrastructure – hinders distribution of food</li><li>Limited access to modern farming techniques – decreases productivity</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>紛争は生産量を減少させます – 農業の混乱/作物の破壊/農産物の損失</li><li>労働力/食料の転用</li><li>貿易政策と制限/関税 – 世界市場を混乱させ、食料へのアクセスを制限する</li><li>地震などの自然災害 - 農地/作物/インフラの破壊</li><li>人口増加 – 生産に圧力をかける</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain how national energy security may be disrupted by one environmental issue and one geopolitical issue. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, the disruption to energy security Environmental For example, Period of drought may reduce HEP production and supply of electricity .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>いずれの場合も、環境エネルギー安全保障の混乱により、例えば、干ばつの期間により、HEP の生産と電力の供給が減少する可能性があります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Hurricanes/storms/heatwaves – damage infrastructure, disrupt production</li><li>Landslides/Earthquakes/Volcanoes – destroy power plants/infrastructure</li><li>Environmental protection legislation/reduction of pollution – close fossil fuel plants and give</li><li>supply gaps</li><li>Sea level rise – damages coastal infrastructure and production</li><li>Geopolitical</li><li>For example, War/conflict e.g. Ukraine has disrupted the production/flow of imported oil and</li><li>gas [from Russia], increases prices .</li><li>Sanctions/international relations tensions – disrupts the supply</li><li>Embargoes – cuts off supplies of fuel</li><li>– 9 –</li><li>2225 – 5307M</li><li>Supply reduction/over-reliance/dependence on other nations (OPEC) – supplies not in</li><li>control of the nation</li><li>Chokepoints in distribution – subject to disruption/piracy</li><li>Cyber warfare – shut down power supplies</li><li>Cartels such as OPEC – influence global supply and prices/affordability of energy</li><li>– 10 –</li><li>2225 – 5307M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>ハリケーン/嵐/熱波 – インフラにダメージを与え、生産を混乱させます</li><li>地滑り/地震/火山 – 発電所/インフラの破壊</li><li>環境保護法/汚染の削減 – 化石燃料工場を閉鎖し、</li><li>供給ギャップ</li><li>海面上昇 – 沿岸インフラと生産にダメージを与える</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Explain two positive consequences for individuals resulting from the growth of megacities.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            for development or exemplification linked to growth of megacities. Reference to individual can be in consequence or development For example, Opportunity for further education as a large city supports a variety of universities and colleges .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>大都市の成長に関連した開発または例示のため。個人への言及は、結果や発展につながる可能性があります。たとえば、大都市としてのさらなる教育の機会は、さまざまな大学やカレッジをサポートしています。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Increased employment/salary opportunities - as a growing city attracts</li><li>new businesses.</li><li>Higher wages/income - concentration of industries in megacities increases competition for labour.</li><li>Housing opportunities – growth of rental markets for people/development of transit-orientated</li><li>developments to reduce transport costs.</li><li>More cultural opportunities – growing cities attract migrants from many different locations and</li><li>cultures.</li><li>Access to specialised services – concentration of population supports wide range e.g. healthcare</li><li>Access to leisure activities – megacities have wide variety of entertainment options.</li><li>Greater social mobility – greater opportunities due to educational and employment options.</li><li>Access to knowledge transfer and networking – concentration of professional networks in</li><li>megacities.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>雇用/給与の機会の増加 - 成長する都市の誘致に伴い</li><li>新しいビジネス。</li><li>賃金/収入の増加 - 大都市への産業の集中により、労働力をめぐる競争が激化します。</li><li>住宅の機会 – 人々の賃貸市場の成長/交通中心の都市の発展</li><li>輸送コストを削減するための開発。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) Outline two components of the global energy balance.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            The incoming solar radiation and the outgoing terrestrial radiation .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>入ってくる太陽放射線と出ていく地球放射線。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Incoming – shortwave light/ultraviolet radiation</li><li>Outgoing – longwave radiation/infrared radiation/sensible heat</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>入ってくる – 短波光/紫外線</li><li>発信 - 長波放射/赤外線/顕熱</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two ways in which human activity has changed terrestrial albedo.                     </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Looking for answers that comments on the reflection of sunlight by Earth’s surface - accept land and oceans but not atmosphere. In each case, albedo and for explanation/exemplification of the change in albedo Increasing temperatures due to climate change melt snow and ice which reduces the albedo – darker ocean surfaces are uncovered which absorbs more sunlight . Deforestation removes trees which generally have a low albedo – exposed soil and grass are lighter surfaces and reflect more sunlight . Use of land for agriculture can alter the albedo of an area – cropland reflects more light than most natural surfaces/replacing grassland with crops gives reflective bare soil between crops . Use of land for urbanization often decreases albedo – urban areas have dark surfaces/asphalt/concrete which absorb more light than natural surfaces . Desertification removes vegetation which absorbs light and has a lower albedo – exposed lighter soils are more reflective and have a higher albedo .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>地球の表面による太陽光の反射についてコメントする回答を探しています。陸地と海洋は受け入れますが、大気は受け入れません。それぞれの場合において、アルベドとアルベドの変化の説明/例を示します。 気候変動による気温の上昇により、雪と氷が溶けてアルベドが減少します。暗い海面が露出し、より多くの太陽光が吸収されます。森林伐採により、一般的にアルベドが低い木が除去されます。露出した土壌や草は表面が明るく、より多くの太陽光を反射します。農地を農業に利用すると、その地域のアルベドが変化する可能性があります。農地はほとんどの自然表面よりも多くの光を反射します。草地を作物に置き換えると、作物の間に反射する裸の土壌が生じます。都市化のための土地利用はアルベドを減少させることがよくあります。都市部には自然の表面よりも多くの光を吸収する暗い表面/アスファルト/コンクリートがあります。砂漠化により、光を吸収しアルベドが低い植生が除去されます。露出した明るい土壌は反射率が高く、アルベドが高くなります。
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two ways in which economic development has led to a change in greenhouse gas emissions.         </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, greenhouse gas emissions for explanation/exemplification that identifies the nature of the change Responses could explain ways in which economic development leads to increases or ways it decreases the emission of greenhouse gases. Credit ways which lead an increase in greenhouse gas emissions as well as those which lead a decrease in greenhouse gas emissions Possible ways which economic development can lead to an increase in greenhouse gas emission include:
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>それぞれの場合において、変化の性質を特定する説明/例示のための温室効果ガス排出量 回答は、経済発展がどのように温室効果ガス排出量の増加につながるのか、あるいはどのように減少するのかを説明することができます。温室効果ガス排出量の増加につながるクレジット方法と、温室効果ガス排出量の減少につながるクレジット方法 経済発展が温室効果ガス排出量の増加につながる可能性のある方法には、次のようなものがあります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Urbanization through the expansion of urban infrastructure such as road and rail networks</li><li>etc - require the increased use of fossil fuels to drive machinery, more GHGs such as carbon</li><li>dioxides are emitted in the process.</li><li>Commercialization of agriculture to expand food productivity - results in the release of more</li><li>emissions of nitrous oxide, carbon dioxide and methane/through Increased use of fertilizers.</li><li>– 7 –</li><li>2225 – 5310M</li><li>Increased domestic consumption of energy-intensive technologies /lifestyle changes</li><li>associated with higher incomes - leading to increased use of vehicles with higher fuel</li><li>consumption capacities, air conditioners/meat production and methane.</li><li>Expansion of manufacturing/industrialisation – industrial processes rely on burning of fossil</li><li>fuels.</li><li>Deforestation for commercial uses – carbon dioxide release from organic debris.</li><li>Possible ways which economic development can lead to a reduction in greenhouse gas</li><li>emission include:</li><li>Increased drive for technological innovation/use of renewable energy - adoption of energy-</li><li>efficient practices that reduce greenhouse gas emissions.</li><li>Higher investments in large-scale, government-led climate change mitigation and adaptation</li><li>projects - such as renewable energy infrastructure that reduce greenhouse gas emissions.</li><li>Wealthier nations have stricter standards/public demand for higher standards – enforce</li><li>environmental regulations.</li><li>Economic development has shift from manufacturing to services – service sector less energy</li><li>dependent.</li><li>Growth of efficient transport systems – developed economies invest in public transport/EV</li><li>infrastructure.</li><li>Economic development improves the standard of education/environmental awareness –</li><li>leads to behavioural change such as reduction of meat consumption/energy conservation</li><li>measures/use of public transport.</li><li>– 8 –</li><li>2225 – 5310M</li><li>3.</li><li>Global resource consumption and security</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>道路網や鉄道網などの都市インフラの拡充による都市化</li><li>など - 機械を駆動するための化石燃料の使用量の増加、炭素などの温室効果ガスの増加が必要</li><li>その過程で二酸化物が排出されます。</li><li>食糧生産性を拡大するための農業の商業化 - その結果、より多くの農産物が放出される</li><li>肥料の使用量の増加による亜酸化窒素、二酸化炭素、メタンの排出。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) (i) State the dependency ratio of Asia in 2020. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Accept a range between 47- 49. (ii) Identify the region in which the dependency ratio decreases between 2020 and 2060. The only acceptable answer is Africa
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>47 ～ 49 の範囲を受け入れます。 (ii) 2020 年から 2060 年の間に依存度比率が減少する地域を特定します。唯一受け入れられる答えはアフリカです。
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) (i) Explain one social challenge that an ageing population might face.     </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Allow reference to ageing societies per se or the specific elderly population within the ageing society For example, increased isolation/loss of social networks resulting in loneliness and poor mental health/cognitive decline/depression .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>高齢化社会そのもの、または高齢化社会内の特定の高齢者集団への言及を許可する。たとえば、孤独感や精神的健康状態の悪化、認知機能の低下、うつ病を引き起こすソーシャルネットワークの孤立/喪失の増加など。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Strain on healthcare systems – older adults likely to experience chronic/complex health</li><li>issues.</li><li>Increased dependence on carers/care systems – loss of</li><li>independence/autonomy/decision-making/pressure on social care systems.</li><li>Ageism – older people face negative stereotyping.</li><li>Limited living arrangements/infrastructure – suitable housing is limited/chair ramps, lifts</li><li>Risk of abuse/neglect – physical/mental abuse by family members or carers.</li><li>Inter- generational relations/stress – allocation of resources/differences in values.</li><li>Loss of culture – nobody to take over.</li><li>(ii)</li><li>Explain one economic challenge that an ageing population might face.</li><li>exemplification.</li><li>For example, lower earning potential retirement means decrease in income .</li><li>Age discrimination in employment – difficulty in retaining/finding employment, long</li><li>periods of unemployment.</li><li>Increased healthcare/social care costs – older people have more health issues/chronic</li><li>conditions.</li><li>Inadequate insurance coverage – older people lack comprehensive care insurance.</li><li>Strain on finances/pensions/savings – people living longer/fewer contributors.</li><li>Shrinking labour force/labour shortage – slower economic growth/loss productivity.</li><li>Reduced innovation/entrepreneurship -decreases long term economic dynamism.</li><li>Increased tax to pay for pensions/care – pressure on independent population.</li><li>Lower savings/investment – older population have less earning power.</li><li>– 6 –</li><li>2225 – 5313M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>医療制度への負担 – 高齢者は慢性的/複雑な健康状態に陥る可能性が高い</li><li>問題。</li><li>介護者/介護システムへの依存度の増加 – 介護の喪失</li><li>独立性/自律性/意思決定/社会的養護制度への圧力。</li><li>年齢差別 – 高齢者は否定的な固定観念に直面しています。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain how forced migration can be caused by: (i) conflict;     </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            For example, civil war/violence exposes civilians to bombing/gunfire/atrocities resulting in threat to life/livelihood/ destruction of homes which forces people to move . Other examples include:
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>たとえば、内戦/暴力は民間人を爆撃/銃撃/残虐行為にさらし、その結果生命/生活への脅威/家の破壊を引き起こし、人々は移動を余儀なくされます。他の例としては次のようなものがあります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>breakdown of law and order/collapse of state authority – unsafe for civilians to</li><li>remain in their homes .</li><li>unexploded ordnance – poses a threat to civilians’ way of life .</li><li>ethnic cleansing – forced displacement is a tactic of war .</li><li>counter-insurgency operations - displace population so cut off support .</li><li>destruction of infrastructure – makes it difficult for people to live in original</li><li>locations .</li><li>Famine/ poverty/disruption of economic activity as a result of conflict impacting the</li><li>quality of life forcing people to move to area where</li><li>food/water/shelter/opportunities are available .</li><li>Inequality impacting the quality of life forcing people to move to area where</li><li>food/water/shelter/opportunities are available .</li><li>(ii)</li><li>persecution.</li><li>For example, suppression of dissent by governments – people move to seek refuge</li><li>where their rights are respected .</li><li>Other examples include:</li><li>persecution based on religion resulting in threat to life which forces people to</li><li>move to safer areas .</li><li>persecution based on political opinion resulting in threat to life which forces</li><li>people to move to secure areas .</li><li>persecution based on national affiliation to a social group resulting in a threat to</li><li>life/livelihood which forces people to move to safer areas .</li><li>persecution based on sexual orientation/gender identity forces people to move</li><li>to escape life threatening situations .</li><li>– 7 –</li><li>2225 – 5313M</li><li>2.</li><li>Global climate — vulnerability and resilience</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>法と秩序の崩壊/国家権力の崩壊 - 民間人にとって安全ではない</li><li>彼らの家に残ります。</li><li>不発弾 – 民間人の生活様式に脅威をもたらします。</li><li>民族浄化 – 強制移住は戦争戦術です。</li><li>反乱鎮圧作戦 - 住民を強制退去させるため支援を打ち切る。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two ways in which human activity has changed terrestrial albedo.   </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Looking for answers that comments on the reflection of sunlight by Earth’s surface - accept land and oceans but not atmosphere. In each case, albedo and for explanation/exemplification of the change in albedo Increasing temperatures due to climate change melt snow and ice which reduces the albedo – darker ocean surfaces are uncovered which absorbs more sunlight . Deforestation removes trees which generally have a low albedo – exposed soil and grass are lighter surfaces and reflect more sunlight . Use of land for agriculture can alter the albedo of an area – cropland reflects more light than most natural surfaces/replacing grassland with crops gives reflective bare soil between crops . Use of land for urbanisation often decreases albedo – urban areas have dark surfaces/asphalt/concrete which absorb more light than natural surfaces . Desertification removes vegetation which absorbs light and has a lower albedo – exposed lighter soils are more reflective and have a higher albedo .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>地球の表面による太陽光の反射についてコメントする回答を探しています。陸地と海洋は受け入れますが、大気は受け入れません。それぞれの場合において、アルベドとアルベドの変化の説明/例を示します。 気候変動による気温の上昇により、雪と氷が溶けてアルベドが減少します。暗い海面が露出し、より多くの太陽光が吸収されます。森林伐採により、一般的にアルベドが低い木が除去されます。露出した土壌や草は表面が明るく、より多くの太陽光を反射します。農地を農業に利用すると、その地域のアルベドが変化する可能性があります。農地はほとんどの自然表面よりも多くの光を反射します。草地を作物に置き換えると、作物の間に反射する裸の土壌が生じます。都市化のための土地利用はアルベドを減少させることがよくあります。都市部には自然の表面よりも多くの光を吸収する暗い表面/アスファルト/コンクリートがあります。砂漠化により、光を吸収しアルベドが低い植生が除去されます。露出した明るい土壌は反射率が高く、アルベドが高くなります。
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two ways in which economic development has led to a change in greenhouse gas  emissions.   </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, greenhouse gas emissions for explanation/exemplification that identifies the nature of the change Responses could explain ways in which economic development leads to increases or ways it decreases the emission of greenhouse gases. Credit ways which lead an increase in greenhouse gas emissions as well as those which lead a decrease in greenhouse gas emissions Possible ways which economic development can lead to an increase in greenhouse gas emission include:
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>それぞれの場合において、変化の性質を特定する説明/例示のための温室効果ガス排出量 回答は、経済発展がどのように温室効果ガス排出量の増加につながるのか、あるいはどのように減少するのかを説明することができます。温室効果ガス排出量の増加につながるクレジット方法と、温室効果ガス排出量の減少につながるクレジット方法 経済発展が温室効果ガス排出量の増加につながる可能性のある方法には、次のようなものがあります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Urbanization through the expansion of urban infrastructure such as road and rail networks</li><li>etc., require the increased use of fossil fuels to drive machinery, more GHGs such as</li><li>carbon dioxide are emitted in the process.</li><li>– 8 –</li><li>2225 – 5313M</li><li>Commercialization of agriculture to expand food productivity - results in the release of more</li><li>emissions of nitrous oxide, carbon dioxide and methane/through Increased use of fertilizers</li><li>Increased domestic consumption of energy-intensive technologies /lifestyle changes</li><li>associated with higher incomes - leading to increased use of vehicles with higher fuel</li><li>consumption capacities, air conditioners/meat production and methane.</li><li>Expansion of manufacturing/industrialization – industrial processes rely on burning of fossil</li><li>fuels</li><li>Deforestation for commercial uses – carbon dioxide release from organic debris</li><li>Possible ways which economic development can lead to a reduction in greenhouse gas</li><li>emission include:</li><li>Increased drive for technological innovation/use of renewable energy - adoption of</li><li>energy-efficient practices that reduce greenhouse gas emissions.</li><li>Higher investments in large-scale, government-led climate change mitigation and</li><li>adaptation projects - such as renewable energy infrastructure that reduce</li><li>greenhouse gas emissions.</li><li>Wealthier nations have stricter standards/public demand for higher standards –</li><li>enforce environmental regulations.</li><li>Economic development has shift from manufacturing to services – service sector</li><li>less energy dependent.</li><li>Growth of efficient transport systems – developed economies invest in public</li><li>transport/EV infrastructure.</li><li>Economic development improves the standard of education/environmental</li><li>awareness – leads to behavioural change such as reduction of meat</li><li>consumption/energy conservation measures/use of public transport.</li><li>– 9 –</li><li>2225 – 5313M</li><li>3.</li><li>Global resource consumption and security</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>道路網や鉄道網などの都市インフラの拡充による都市化</li><li>など、機械を駆動するために化石燃料の使用量を増やす必要があり、次のような温室効果ガスが増加します。</li><li>その過程で二酸化炭素が排出されます。</li><li>– 8 –</li><li>2225 – 5313M</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) Describe the distribution of areas of food emergency in Ethiopia. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            band across the south of the country
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>国の南部のバンド
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>smaller area in north</li><li>two clusters</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>北の小さなエリア</li><li>2つのクラスター</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Explain how two different factors may reduce the food security of a country.   </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, explanation/exemplification of the reduction to food security For example, Climate change causes extreme weather which damages crops and reduces yields . Other factors include:
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>それぞれの場合において、食料安全保障への影響の説明/例示 たとえば、気候変動は異常気象を引き起こし、作物に損害を与え、収量を減少させます。その他の要因には次のようなものがあります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Conflict reduces production – disruption of agriculture/destruction of crops/loss of</li><li>workforce/diversion of food.</li><li>Trade policies and restrictions/tariffs – disrupt global markets and limit access to food.</li><li>Natural disasters such as earthquakes etc., destroy agricultural land/crops/infrastructure.</li><li>Population growth – put pressure on production.</li><li>Unsustainable agricultural practices/land degradation – causes soil erosion/reduces amount</li><li>of good land for agriculture.</li><li>Price volatility – makes food unaffordable.</li><li>Recession/economic shocks – leads to job loss which impacts ability to access food.</li><li>Lack of investment in agriculture – hampers productivity.</li><li>Poor infrastructure – hinders distribution of food.</li><li>Limited access to modern farming techniques – decreases productivity.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>紛争は生産量を減少させます – 農業の混乱/作物の破壊/農産物の損失</li><li>労働力/食料の転用。</li><li>貿易政策と制限/関税 – 世界市場を混乱させ、食料へのアクセスを制限します。</li><li>地震などの自然災害は、農地・作物・インフラを破壊します。</li><li>人口増加 – 生産に圧力をかける。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain how national energy security may be disrupted by one environmental issue and one geopolitical issue.  </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, disruption to energy security. Environmental For example, Period of drought may reduce HEP production and supply of electricity .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>いずれの場合も、エネルギー安全保障が破壊されます。環境 たとえば、干ばつの期間により、HEP の生産と電力の供給が減少する可能性があります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Hurricanes/storms/heatwaves – damage infrastructure, disrupt production.</li><li>Landslides/earthquakes/volcanoes – destroy power plants/infrastructure.</li><li>Environmental protection legislation/reduction of pollution – close fossil fuel plants and give</li><li>supply gaps.</li><li>Sea level rise – damages coastal infrastructure and production.</li><li>Geopolitical</li><li>For example, War/conflict e.g. Ukraine has disrupted the production/flow of imported oil and</li><li>gas [from Russia], increases prices .</li><li>Sanctions/international relations tensions – disrupts the supply.</li><li>Embargoes – cuts off supplies of fuel.</li><li>– 10 –</li><li>2225 – 5313M</li><li>Supply reduction/over-reliance/dependence on other nations (OPEC) – supplies not in</li><li>control of the nation.</li><li>Chokepoints in distribution – subject to disruption/piracy.</li><li>Cyber warfare – shut down power supplies.</li><li>Cartels such as OPEC – influence global supply and prices/affordability of energy.</li><li>– 11 –</li><li>2225 – 5313M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>ハリケーン/嵐/熱波 – インフラに損害を与え、生産を混乱させます。</li><li>地滑り/地震/火山 – 発電所/インフラが破壊されます。</li><li>環境保護法/汚染の削減 – 化石燃料工場を閉鎖し、</li><li>供給ギャップ。</li><li>海面上昇 – 沿岸インフラと生産にダメージを与える。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) (i)  Identify the country with the lowest life expectancy.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Kenya (ii) Estimate the life expectancy of Kyrgyzstan. 70 (accept 68-70)
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>ケニア (ii) キルギスの平均余命を推定します。 70 (68 ～ 70 を受け入れる)
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two ways in which an ageing population can benefit a country.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            country An ageing population can bring increased savings and investment as older individuals tend to have more disposable income . This can drive economic growth/create jobs
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>国 高齢者は可処分所得が増える傾向にあるため、人口の高齢化は貯蓄と投資の増加をもたらす可能性があります。これにより経済成長を促進し、雇用を創出できる
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>An ageing population can lead to a more experienced and skilled workforce improve</li><li>productivity</li><li>May volunteer or provide mentorship and guidance, including cultural, to younger</li><li>generation improve the skill set of the younger population</li><li>Spending power of older people pensioners have money and are active enjoying</li><li>travel/social activities/hobbies</li><li>Can provide free/ low-cost childcare so parents can work</li><li>An ageing population can also lead to increased demand for healthcare goods/services</li><li>which can drive innovation and advancements in the field .</li><li>Reduce fertility rates less strain on resources</li><li>Decrease in crime rate less money required for policing</li><li>Reduction of spending on youthful population e.g. education able to invest in other</li><li>aspects of economy/society</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>人口の高齢化は、より経験豊富で熟練した労働力の向上につながる可能性があります</li><li>生産性</li><li>ボランティアをしたり、若い人たちに文化的な指導や指導を提供したりすることもある</li><li>若い世代のスキルセットを向上させる世代</li><li>年金受給者の高齢者の消費力はお金があり、アクティブに楽しんでいます</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain one social consequence of voluntary internal migration in a source area and one social consequence in a destination area. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            consequence on the source area consequence on the destination area (i) Closure of social amenities such as schools and hospitals due to shortage of labour/brain drain (ii) A voluntary internal migration could lead to an increase of informal settlements as an influx of people puts pressure on housing
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>供給源地域への影響 目的地地域への影響 (i) 労働力/頭脳流出の不足による学校や病院などの社会施設の閉鎖 (ii) 自発的な国内移住は、人の流入により住宅が圧迫されるため、非公式定住地の増加につながる可能性がある
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Source areas:</li><li>Weaken social ties/family break up weakens cohesion within communities</li><li>– 6 –</li><li>8824 – 5204M</li><li>Erosion of culture as younger people leave traditions and customs lost as no-one to</li><li>carry them on</li><li>Change to social norms/values new ideas brought in from destination areas</li><li>Ageing populations younger population are the ones that migrate</li><li>Gender imbalance males more likely to migrate/issues of marriage</li><li>Destination areas:</li><li>Strain on services education/healthcare cannot cope with increased population</li><li>Lack of suitable housing/housing shortage cannot cope with increased population/dives</li><li>up house prices/rent</li><li>Cultural diversity introduction of new traditions/cuisine</li><li>Social innovation/influx of new ideas stimulates social change</li><li>Counterbalance declining birthrates provide population growth</li><li>Social conflicts discrimination/crime/child labour</li><li>NB. Do not credit economic consequences or international examples.</li><li>– 7 –</li><li>8824 – 5204M</li><li>2.</li><li>Global climate — vulnerability and resilience</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>ソース地域:</li><li>社会的絆の弱体化/家族の離散はコミュニティ内の結束を弱める</li><li>– 6 –</li><li>8824 – 5204M</li><li>若者が伝統や習慣を誰からも忘れ去られ、文化が侵食される</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) Briefly outline two characteristics of the mortality rates shown in the table.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Answers can refer to both age and gender. Must have quantification for two marks. As the age group becomes higher, the overall percentage increase of mortality rises ; females have a higher percentage in all groups ; the biggest difference is in the 75-84 age group (a higher % of 14.9 for females).
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>回答には年齢と性別の両方を含めることができます。 2 つのマークの定量化が必要です。年齢層が高くなるほど、全体的な死亡率の増加率は上昇します。すべてのグループで女性の割合が高くなります。最大の違いは 75 ～ 84 歳のグループです (女性の割合は 14.9 と高く)。
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two reasons why females in low-income countries are more at risk from the impacts of climate change. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            to climate change The more traditional roles of women in some cultures make them more vulnerable (1), e.g., as climate change leads to droughts and desertification, they must travel further to find resources such as collecting water and firewood (1)
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>一部の文化における女性の伝統的な役割により、女性はより脆弱になります (1)。たとえば、気候変動が干ばつや砂漠化につながるため、女性は水や薪を集めるなどの資源を見つけるためにさらに遠くまで旅行しなければなりません (1)
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Women in some societies have a lower socio-economic status than men less access to</li><li>money to combat risks .</li><li>Less access to resources such as land/credit/technology more difficult to adapt to</li><li>impacts of climate change</li><li>Less involved in decision-making processes limits ability to influence policies</li><li>Greater responsibility of caring for children and the elderly - as climate change leads to</li><li>crop failures, they may be more likely to suffer from food insecurity</li><li>Girls may drop out of school to help at home lack education to give awareness of risks</li><li>Females are more likely to work in low paying jobs , increasing their vulnerability/</li><li>access to health care</li><li>Females less well educated not have access to information on impacts</li><li>Less awareness of risks do not have access to technology that gives warnings</li><li>Females more susceptible to waterborne/heat-related diseases limited access to</li><li>health care</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>一部の社会では、女性は男性に比べて社会経済的地位が低く、社会へのアクセスが少ない</li><li>リスクに対抗するための資金。</li><li>土地/信用/技術などのリソースへのアクセスが少なくなり、適応することがより困難になる</li><li>気候変動の影響</li><li>意思決定プロセスへの関与が少ないため、政策に影響を与える能力が制限される</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two reasons why incoming solar radiation may vary.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            explains how it causes variations in incoming energy. Variations in solar activity, such as sunspots/solar flares (1) increase the amount of energy that is received by the Earth (1).
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>それがどのように入ってくるエネルギーに変動を引き起こすかを説明します。黒点/太陽フレア (1) などの太陽活動の変動により、地球が受け取るエネルギー量が増加します (1)。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Milankovitch cycles changes in axis tilt/orbital shape</li><li>Global dimming / volcanoes gases/aerosols absorb/scatter sunlight</li><li>Geoengineering techniques reflect energy</li><li>Daily variations position of the sun in the sky</li><li>Seasonal variations cloud cover varies absorbs sunlight/angle of incidence varies</li><li>Latitudinal variations angle of incidence/duration of daylight</li><li>Ozone layer variations ozone depletion increases UV radiation reaching surface/ozone</li><li>recovery absorbs more UV</li><li>– 8 –</li><li>8824 – 5204M</li><li>3.</li><li>Global resource consumption and security</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>ミランコビッチ周期による軸傾き/軌道形状の変化</li><li>全球減光 / 火山ガス/エアロゾルが太陽光を吸収/散乱</li><li>地球工学技術はエネルギーを反映します</li><li>空の太陽の位置の日次変化</li><li>季節変動 雲量の変化 太陽光の吸収/入射角の変化</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) Outline one interaction that occurs within the water–food–energy nexus.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            development or exemplification of the interaction. Interaction can cover one or more links within the nexus The supply of water can have significant impacts on the availability of food (1) as crops will be unable to grow (1)
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>相互作用の展開または例示。インタラクションは、ネクサス内の 1 つ以上のリンクをカバーすることができます。 水の供給は、作物が成長できなくなるため (1)、食料の入手可能性に重大な影響を与える可能性があります (1)
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Interaction between food and energy - energy essential for various agricultural activities</li><li>pumping water for irrigation/making fertilizers/food processing/transport OR crops for</li><li>biofuels sugarcane processed to ethanol</li><li>Interaction between water and energy – generating electricity hydroelectricity requires</li><li>water/thermal power plants require water for cooling OR energy required for water</li><li>management e.g. industry/water treatment</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>食とエネルギーの関わり ～さまざまな農業活動に欠かせないエネルギー～</li><li>灌漑用の水を汲み上げる/肥料を作る/食品加工/輸送、または作物を栽培するため</li><li>サトウキビをエタノールに加工したバイオ燃料</li><li>水とエネルギーの相互作用 – 発電には水力発電が必要です</li><li>水力発電所/火力発電所では冷却に水が必要、または水に必要なエネルギーが必要</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two reasons why embedded water use has changed over time.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            development/exemplification that explains change over time. Embedded water use refers to the water used in the production processes of goods and services. Not just general consumption of water Improved technology over time has led to more sustainable methods in industry, using less water in products
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>時間の経過に伴う変化を説明する展開/例証。組み込み水利用とは、商品やサービスの生産プロセスで使用される水を指します。一般的な水の消費だけではありません 時間の経過とともに改良された技術により、製品で使用する水の量が減り、産業におけるより持続可能な方法が生まれました。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Consumer behaviour (could increase or decrease the use). consumption of water</li><li>intensive products such as meat/dairy/cotton</li><li>Environmental concern for water security/water footprinting (decrease) individuals</li><li>understand the impacts of their water consumption</li><li>Rise in meat consumption (increase) westernization of diets</li><li>Global trade (increase or decrease) globalization has increased trade in goods with</li><li>embedded water</li><li>Rise in plant-based diets (decrease) less meat consumed</li><li>Income levels (increase or decrease) changing diets with more meat</li><li>Government policy/regulation governments recognize the importance of conservation</li><li>Population increase provides more demand for goods that contain embedded water</li><li>– 9 –</li><li>8824 – 5204M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>消費者の行動 (使用量が増加または減少する可能性があります)。水の消費量</li><li>肉/乳製品/綿花などの集約製品</li><li>水の確保/水のフットプリント（減少）に関する個人の環境への懸念</li><li>水消費量の影響を理解する</li><li>肉消費量の増加（増加） 食生活の欧米化</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two reasons why it can be difficult to implement a circular economy.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            difficulty of implementation. Implementing circular economy principles can be expensive and therefore unlikely to be utilised in LICs as much where they may have other priorities/upfront costs are high e.g. machinery/sustainable energy .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>実装の難しさ。循環経済原則の実装は費用がかかる可能性があるため、他の優先事項がある場合や初期費用が高い場合には LIC で利用される可能性は低いです。機械/持続可能なエネルギー。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>It can be difficult to measure progress and success the level/rate of</li><li>implementation is not known .</li><li>Lack of certain technologies , e.g. for recycling and repurposing materials, may</li><li>not yet be advanced enough to fully support a circular economy.</li><li>Consumer behaviour – difficult/reluctant to change as it requires behavioural</li><li>change</li><li>Limited resources available It may be difficult to source certain materials, such</li><li>as rare earth metals, to support a circular economy.</li><li>Complexity of implementation : The circular economy is a complex and requires</li><li>coordination of many stakeholders</li><li>Government policies can create waste – e.g. sell by dates</li><li>Governments may not practically support focus on economic growth/lack of</li><li>standardised approaches at national and local level</li><li>Lack of co-ordination within the product cycle – people who design do not have</li><li>the same priorities as waste managers</li><li>Lack of skills in labour force – no expertise to run the processes of recycling etc</li><li>– 10 –</li><li>8824 – 5204M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>進捗状況や成功のレベル/割合を測定するのは難しい場合があります。</li><li>実装は不明です。</li><li>特定のテクノロジーの欠如、例:材料のリサイクルと再利用のために、</li><li>循環経済を完全にサポートするにはまだ十分に進んでいません。</li><li>消費者の行動 – 行動的な変化が必要なため、変化するのが難しい/消極的</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) (i) Identify the age group with the highest number of people. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            65-69 (ii) Estimate the total population, in millions, aged 0–14. 16 (million) Accept 14-18.
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>65-69 (ii) 0 ～ 14 歳の総人口を百万単位で推定します。 16 (百万) 14 ～ 18 を受け入れます。
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Explain two ways of managing the economic problems associated with an ageing society.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            explains how it addresses the economic problem. For example, Raising pension age so individuals are paid pensions for a shorter period of time . Other management strategies include:
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>経済問題にどのように対処するかを説明します。たとえば、個人がより短期間で年金を受け取ることができるように年金受給年齢を引き上げます。その他の管理戦略には次のようなものがあります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Encouraging immigration to increase workforce/maintain tax revenues.</li><li>Increasing taxation to pay for pensions.</li><li>Increased use of technology e.g. in care homes</li><li>Changing pension system e.g. introduction of private pensions to decrease the burden</li><li>on the state, phased retirement to encourage older workers to stay in employment</li><li>Encourage volunteer care work to reduce expenditure on the elderly.</li><li>Improve health of elderly to reduce money spent on hospitals.</li><li>Improve workplace attitudes to the elderly/workplace design – encourages elderly to stay</li><li>in employment and require less money spent on them/keep contributing.</li><li>Support lifelong learning – boosts employability of ageing society/keeps minds active.</li><li>Pro-natal policies – increases working age group to increase tax revenue.</li><li>– 6 –</li><li>M23/3/GEOGR/BP2/ENG/TZ0/XX/M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>労働力の増加と税収の維持のために移民を奨励する。</li><li>年金のための増税。</li><li>テクノロジーの使用の増加。ケアホームで</li><li>年金制度の変更など負担軽減のための私的年金の導入</li><li>州では、高齢労働者の雇用継続を奨励するために段階的に退職を決定</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain how two physical factors can lead to uneven population distribution in one place you have studied.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            The geography guide refers to population distribution at a national scale so expect many
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>地理ガイドでは全国規模での人口分布について言及しているため、多くの人口が存在することが予想されます。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>regional</li><li>how the factor leads to uneven distribution.</li><li>Candidates may refer to uneven via concentration or sparsity. Physical factors must refer to</li><li>one place for full marks. Only credit factors that relate to the same place for both physical</li><li>factors. If no identified place</li><li>.</li><li>For example, Population will be concentrated in areas close to rivers in New South Wales</li><li>where there is abundant water supplies for agriculture/domestic consumption .</li><li>Other possible physical factors include:</li><li>Climate – population sparse in areas of arid climate in Australia/lack of water supply</li><li>Relief – population concentrated in lowland areas such as North China Plain/easier to</li><li>farm.</li><li>Altitude – population sparse at high altitude in Chile/difficult to breath</li><li>Proximity to bays/estuaries/coast – high population densities along Norwegian</li><li>coast/access to fishing and transport</li><li>Fertile soils – higher concentrations in the Nile valley in Egypt/allow agriculture.</li><li>Distance – isolated areas in northern Canada/away from areas of economic</li><li>development</li><li>Resources e.g. coal/mineral deposits – high concentrations in South Wales valleys/coal</li><li>mining attracted people for jobs</li><li>Floodplains of the Severn Valley that suffer from frequent natural disasters [e.g. flooding]</li><li>have lower density/as housing is in danger</li><li>Areas that suffer from disease induced by physical factors [e.g. coastal areas of Papua</li><li>New Guinea] have lower densities/people suffer from malaria</li><li>Landlocked areas have lower population/difficulty of trade.</li><li>Dense vegetation in the Amazon Basin area of Brazil has sparse population/provide</li><li>issues of accessibility.</li><li>– 7 –</li><li>M23/3/GEOGR/BP2/ENG/TZ0/XX/M</li><li>2.</li><li>Global climate – vulnerability and resilience</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>地域的な</li><li>その要因がどのようにして不均一な分布につながるのか。</li><li>候補者は、集中または疎性による不均一を指す場合があります。物理的要因を参照する必要があります</li><li>満点は 1 か所。物理的な両方の同じ場所に関連する信用要素のみ</li><li>要因。特定の場所がない場合</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) Outline what is meant by global dimming. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Reduction in the amount of solar energy/sunlight (reaching the Earth’s surface) [1 reserved], because volcanic activity has put dust in the atmosphere /air pollution (sulphate aerosols) from industrialization leading to a decrease in global temperatures .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>太陽エネルギー/太陽光（地表に到達する）の量の減少[1 保留]。これは、火山活動により大気中に塵が放出され、工業化による大気汚染（硫酸塩エアロゾル）が地球温度の低下につながるためです。
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two ways in which economic development leads to international variations in greenhouse gas emissions. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            variation in GHG emissions. Candidates may refer to international variation via comment on levels of development (richer/poorer/HIC/MIC/LIC etc.) For example, Higher level of economic development means more people can afford cars therefore GHG emissions are higher in HICs .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>GHG排出量の変動。候補者は、発展レベル（裕福/貧困/HIC/MIC/LICなど）に関するコメントを通じて国際的な変動に言及することができます。たとえば、経済発展のレベルが高いほど、より多くの人が車を買うことができるため、HICではGHG排出量が高くなります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>More domestic appliances are used in HICs/results in greater use of electricity which</li><li>gives more GHG.</li><li>Changed diet of middle classes in countries with a growing economy/result in more meat</li><li>and methane emissions</li><li>More manufacturing industry in HICs/results in higher emissions of GHG</li><li>More alternative energy use in HICs/decreases use of fossil fuels</li><li>Increased awareness/education in HICs/people use less fossil fuel/recycle.</li><li>Government initiatives in HICs/encourage use of alternative energy.</li><li>Move from manufacturing to service industry in HICs/means move to less carbon-based</li><li>industry.</li><li>Shift to sustainable growth in richer countries/more responsible consumption thus less</li><li>energy – recognition of embedded energy.</li><li>Economic shocks (e.g. COVID, 2008 financial crash and conflict)/reduce economic</li><li>activity in countries with developed economies.</li><li>– 8 –</li><li>M23/3/GEOGR/BP2/ENG/TZ0/XX/M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>より多くの家庭用電化製品が HIC で使用され、その結果、電気の使用量が増加します。</li><li>より多くのGHGを与えます。</li><li>経済成長を続ける国々の中産階級の食生活の変化/その結果、肉の摂取量が増加</li><li>メタン排出量と</li><li>HIC を使用する製造業が増えると GHG 排出量が増加する</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two reasons why wealthy people are less vulnerable to climate change.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, allow for a valid reason and for further development/exemplification to explain why wealthy are less vulnerable. For example, Wealthy people can afford to live in areas which have better sea defences so they are less vulnerable to sea level rise .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>それぞれの場合において、なぜ富裕層が脆弱ではないのかを説明するための正当な理由とさらなる展開/例示を考慮してください。たとえば、裕福な人々は、海面上昇の影響を受けにくいように、より優れた海防備を備えた地域に住む余裕があります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Houses of wealthy are built of sturdier materials/can withstand impacts of climate change</li><li>induced flooding.</li><li>Can afford food or purchase food from elsewhere/can mitigate decrease in food supplies.</li><li>richer farmers can use irrigation/mitigate against the effects of drought.</li><li>have the education/skills/funds making migration possible/possible to move to areas</li><li>where climate change less susceptible to the impacts.</li><li>can afford medicines to combat disease/reduce the impacts climate change induced</li><li>medical issues e.g. malaria.</li><li>Wealthy people can afford insurance/reduces the level of loss of the individual.</li><li>Wealthy people have access to political power/can skew policies in favour of their</li><li>protection.</li><li>Wealthy people are employed in jobs less affected by climate change/fewer are engaged</li><li>in farming which is more vulnerable.</li><li>Wealthy people have access to education/provides awareness of the impacts of climate</li><li>change which can then be avoided/mitigated.</li><li>– 9 –</li><li>M23/3/GEOGR/BP2/ENG/TZ0/XX/M</li><li>3.</li><li>Global resource consumption and security</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>裕福な人の家はより頑丈な材料で建てられている/気候変動の影響に耐えることができる</li><li>洪水を引き起こした。</li><li>食料を買う余裕がある、または他の場所から食料を購入できる/食料供給の減少を軽減できる。</li><li>裕福な農民は灌漑を利用し、干ばつの影響を軽減することができます。</li><li>移住を可能にする教育/スキル/資金を持っている/移住できる地域</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) (i) Estimate the oil consumption of Japan, in million oil-equivalent tonnes,   in 2016. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Allow 150 to 200 (ii) Identify one country that consumes more oil than it produces. United States / India / China / Australia / Malaysia / UK
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>150 ～ 200 を許容します。 (ii) 生産量よりも多くの石油を消費している国を 1 つ特定します。アメリカ / インド / 中国 / オーストラリア / マレーシア / イギリス
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Explain one reason why oil consumption per person over the last 20 years has: (i) decreased in some high-income countries</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            decrease. For example, Germany has adopted renewable sources of energy such as large scale solar/wind/biomass power due to a desire to cut carbon emissions .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>減少。たとえば、ドイツは炭素排出量を削減したいという理由から、大規模な太陽光発電、風力発電、バイオマス発電などの再生可能エネルギー源を採用しています。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>awareness of environmental impact/people reduce use of transport by cars or use bikes</li><li>relative economic cost/means that people cannot afford to use oil</li><li>depletion of local reserves/access to oil is reduced</li><li>advancement of technology/efficiency of machinery has increased</li><li>global shift of industry/manufacturing has reduced in HICs</li><li>changes in transport e.g. electric vehicles/require less fossil fuel</li><li>(ii)</li><li>increased in some middle-income countries.</li><li>increase.</li><li>For example, Growth of wealth of the middle class leads to increased use</li><li>of/demand for cars .</li><li>industrialization of economy/increased use of machinery which requires power/fuel.</li><li>increased living standards/people use more devices that require electricity or fossil fuels.</li><li>urbanization/people in urban areas have greater access to transport</li><li>– 10 –</li><li>M23/3/GEOGR/BP2/ENG/TZ0/XX/M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>環境への影響を認識し、人々は車や自転車での移動を減らす</li><li>相対的な経済コスト/人々が石油を使用する余裕がないことを意味する</li><li>地元の埋蔵量の枯渇/石油へのアクセスの減少</li><li>技術の進歩/機械の効率が上がった</li><li>産業/製造業の世界的なシフトにより、HIC は減少</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain one environmental impact and one economic impact of international flows of waste on receiving countries. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            receiving countries. Candidates may discuss a variety of types of waste including e-waste, and other types of consumer waste such as plastics and paper. Environmental impact For example, Water may become polluted by heavy metals from dump sites
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>受け入れ国。候補者は、電子機器廃棄物や、プラスチックや紙などの他の種類の消費者廃棄物を含む、さまざまな種類の廃棄物について話し合うことができます。環境への影響 たとえば、ゴミ捨て場からの重金属によって水が汚染される可能性があります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Air pollution from gases escaping from waste tips/methane from decomposition or toxic</li><li>gases from burning.</li><li>Soil pollution by leachates from waste/changing pH and heavy metal contamination.</li><li>Ocean pollution from plastics and other elements of waste/waste dumps eroded by rivers</li><li>or wind.</li><li>Loss of biodiversity/dump sites destroy local ecosystems or water pollution kills wildlife in</li><li>streams.</li><li>Economic impact</li><li>For example, Jobs are created extracting precious metals from electronic components</li><li>Other possible economic impacts include:</li><li>Market for reused goods/e.g. clothes recovered from waste.</li><li>Source of raw materials/new goods can be made from recovered material.</li><li>Fuel for electricity generation/provides power for people and industry.</li><li>Foreign exchange/countries are paid to import waste.</li><li>Costs of cleaning up/removal of wastes or medical costs of treatment.</li><li>– 11 –</li><li>M23/3/GEOGR/BP2/ENG/TZ0/XX/M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>廃棄チップから漏れるガス/分解または有毒なメタンによる大気汚染</li><li>燃焼によるガス。</li><li>廃棄物からの浸出物/pHの変化および重金属汚染による土壌汚染。</li><li>河川によって侵食されたプラスチックや廃棄物/廃棄物投棄物のその他の要素による海洋汚染</li><li>または風。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a) (i)  Identify the age group with the greatest increase in population from 1950 to 2020. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            65+ (ii) Estimate the change, in millions, in the number of young dependents (ages 0–15) from 1950 to 2020. Approximately 17 [16-18]–12 [11-13] or 5 (accept 4 to 6)
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>65 歳以上 (ii) 1950 年から 2020 年までの若い扶養家族 (0 ～ 15 歳) の数の変化を百万単位で推定します。約 17 [16-18] ～ 12 [11-13] または 5 (4 ～ 6 人を受け入れる)
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two economic reasons why this country might need a pro-natalist policy. [2 + 2]  Award for a valid reason related to need for pro-natalist policy and for development</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            linked to economy. For example, It has a low-medium birth rate/ declining number of young dependents/increasing number of ageing population so there will not be enough working adults in the future .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>経済につながります。たとえば、出生率が低中位であり、扶養する若年層の数が減少し、高齢化人口が増加しているため、将来的には十分な労働成人が不足するでしょう。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>To avoid an ageing population which will be expensive to support.</li><li>A larger older population will need to claim pensions/lower old age dependency means</li><li>less burden on social welfare/pensions.</li><li>Economic growth – a larger population contributes to growth via consumption, markets</li><li>and demand.</li><li>More government money will be required for healthcare and social care.</li><li>To reduce the need for migration to overcome shortage of labour.</li><li>Tax revenues will decrease if working population falls.</li><li>Increase the young population which is more innovative and can drive economic</li><li>development.</li><li>Increase young people – attractive for FDI.</li><li>Maintain rural communities – support the agricultural sector.</li><li>– 6 –</li><li>8823 – 5204M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>支援に費用がかかる高齢化を避けるため。</li><li>より多くの高齢者が年金を請求する必要がある/老後の依存手段が減る</li><li>社会福祉・年金の負担が軽減されます。</li><li>経済成長 – 人口の増加は、消費や市場を通じて成長に貢献します</li><li>と要求します。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two positive consequences of the rapid population growth of a megacity.  [2 + 2] Award for a valid positive consequence and for development/exemplification.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            For example, An increase in youthful population from rural areas brings more ideas and innovation positively impacting businesses and the workforce . More people in the city encourages a greater number of TNCs to set up business , e.g. Amazon in Bangalore .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>たとえば、地方からの若年人口の増加は、より多くのアイデアやイノベーションをもたらし、企業や労働力にプラスの影響を与えます。都市に住む人が増えると、より多くの多国籍企業がビジネスを始めることが奨励されます。バンガロールのアマゾン。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Megacities have concentration of population which gives a pool of labour - driver of</li><li>economic growth.</li><li>Growth of markets – large number of people/workers.</li><li>Economies of scale/specialization – businesses can produce goods efficiently.</li><li>Focus of social/entertainment facilities – population allows development of theatres,</li><li>sports etc.</li><li>Cultural diversity – megacities are melting pots of cultures which leads to a vibrant and</li><li>diverse cultural environment.</li><li>Higher education and research – megacities host major universities and research</li><li>institutions.</li><li>Gives tax revenue to the city – use to improve infrastructure</li><li>Economic growth of the city enables money to be sent back to source areas and thus</li><li>improve rural areas.</li><li>– 7 –</li><li>8823 – 5204M</li><li>Global climate – vulnerability and resilience</li><li>2.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>大都市には人口が集中しており、それが労働力のプールをもたらします。</li><li>経済成長。</li><li>市場の成長 – 多数の人々/労働者。</li><li>規模の経済/専門化 - 企業は商品を効率的に生産できます。</li><li>社会/娯楽施設の集中 – 人口により劇場の開発が可能</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a)  Outline one way in which patterns of animal migration are affected by climate change. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            development/exemplification linked to climate change. For example, Timing: animals are migrating earlier/further due to an increase in temperatures/changing seasons .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>気候変動に関連した開発/実証。たとえば、タイミング: 動物は、気温の上昇や季節の変化により、より早く/より遠くに移動します。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Altered migration routes – climate change can change the distributions of habitats; food</li><li>sources and barriers - migration pathway routes change as a response.</li><li>Sea level change can result in changes to coastal habitats – species such as turtles</li><li>adjust migration routes.</li><li>Relationships between predator/prey changes migration pattern – e.g. expansion of</li><li>seasonal range of fish species makes them prey for new predators</li><li>Growing season starts earlier due to melting ice / rainfall changes – have to start</li><li>migrations at different time/earlier.</li><li>Temperature relate challenges – some species are highly adapted to specific</li><li>temperature ranges – can lead to heat stress during migration and increased mortality.</li><li>Disrupt migration routes – extreme weather events such as drought/wildfires.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>移動ルートの変更 - 気候変動により生息地の分布が変化する可能性があります。食べ物</li><li>ソースと障壁 - 移行経路のルートは応答として変化します。</li><li>海面の変化は、カメなどの沿岸の生息地に変化をもたらす可能性があります。</li><li>移動ルートを調整します。</li><li>捕食者と被食者の関係は移動パターンを変える – 例:の拡大</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two ways in which social differences may lead to increased vulnerability to climate change.  [2 + 2]  Award for the valid social difference and for how this can lead to disparities in</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            exposure to climate change. Social differences are likely to include age, gender or education which are identified in the
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>気候変動への曝露。社会的差異には、年齢、性別、教育が含まれる可能性が高く、これらは社会的差異で特定されます。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>For example, As people get older they are more physically vulnerable</li><li>and therefore more at risk of heat stroke / dehydration .</li><li>Lack of education – people with limited access to education have less knowledge about</li><li>climate risks/do not participate in climate resilient practices.</li><li>Gender role differences e.g. collecting water/women have less say in land use decisions,</li><li>disaster preparedness, resource management – makes them more vulnerable.</li><li>Prejudice due to race/ethnicity/caste e.g. forced to live in more risky areas.</li><li>People who are poor – have less access to food, shelter, healthcare insurance.</li><li>Lack of social and political power-vulnerable people have limited influence on decisions.</li><li>Occupational differences – some rely on the land for a living and are most affected.</li><li>Religion/cultural beliefs – certain religious communities may be concentrated in areas</li><li>susceptible to climate change.</li><li>Political groups – some political groups deny climate change and delay measures to</li><li>address climate change leaving communities vulnerable.</li><li>– 8 –</li><li>8823 – 5204M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>たとえば、人は年齢を重ねるにつれて身体的に脆弱になります。</li><li>したがって、熱中症や脱水症状の危険性が高くなります。</li><li>教育の欠如 – 教育へのアクセスが限られている人々は、以下についての知識が少ないです。</li><li>気候リスク/気候回復力のある実践に参加しない。</li><li>性役割の違い 例:水を集める/女性は土地利用の決定において発言権が少ない、</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two ways in which corporate strategies can help address climate change issues. [2 + 2]  Award for identification of a valid corporate strategy and for how that</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            addresses an issue related to climate change. For example, Organizations such as ExxonMobil can support climate change technologies such as “carbon capture”, which reduces the amount of CO2 in the atmosphere .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>気候変動に関連する問題に取り組んでいます。たとえば、エクソンモービルなどの組織は、大気中の二酸化炭素の量を削減する「炭素回収」などの気候変動技術をサポートできます。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Companies set targets to reduce GHG – energy efficiency, renewable energy adoption.</li><li>Supply chain management – working to reduce emissions, minimize waste reduce</li><li>emissions from transport or methane from waste tips.</li><li>Sustainable packaging – eco-friendly materials, reduce waste, recycle reduces methane</li><li>from waste tips and gases produced in the production of packaging.</li><li>Businesses/companies lobbying/collaborating with government – joint ventures,</li><li>partnerships will reduce GHG.</li><li>Promoting education – provide education materials to schools/engage employees to</li><li>adopt sustainable practices which reduce emissions.</li><li>Using geo-engineering techniques – captures carbon and stores it below ground.</li><li>Carbon offsetting and/or trading by companies – planting trees to act as carbon sink.</li><li>Raising awareness through advertising campaigns – encourages people to use less</li><li>energy.</li><li>– 9 –</li><li>8823 – 5204M</li><li>Global resource consumption and security</li><li>3.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>企業は、エネルギー効率、再生可能エネルギーの導入など、GHG 削減の目標を設定します。</li><li>サプライチェーン管理 – 排出量を削減し、廃棄物削減を最小限に抑えるよう努めます</li><li>輸送からの排出や廃棄物チップからのメタン。</li><li>持続可能な包装 – 環境に優しい素材、廃棄物を削減し、リサイクルによりメタンを削減</li><li>廃棄チップやパッケージングの製造時に発生するガスから除去します。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Explain two reasons why some countries decide not to utilize nuclear power. [2 + 2]  Award for a valid drawback of the use of nuclear power and for</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            development/ exemplification. For example, Nuclear power plant accidents could release radiation which can cause considerable damage to wildlife and humans .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>開発/例示。たとえば、原子力発電所の事故により、野生動物や人間に多大な被害を与える可能性のある放射線が放出される可能性があります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Rogue state/terrorist use of nuclear fuel for weapons.</li><li>Some countries are skeptical of using the energy for fear of reputation.</li><li>Lack of access to the technology / reliance on foreign technology / technologies limited to</li><li>a few countries meaning reliance on foreign suppliers.</li><li>Lack of domestic resources – countries do not have deposits of natural resources e.g.</li><li>uranium.</li><li>High construction and decommissioning costs - there may be cheaper alternatives.</li><li>Disposal of nuclear waste – waste is hazardous for thousands of years.</li><li>Political/public opposition – based on safety/environment/ethical concerns.</li><li>Availability of alternative sources – some countries have access to renewable</li><li>energy/fossil fuels.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>ならず者国家/テロリストによる兵器用核燃料の使用。</li><li>一部の国は評判を恐れてエネルギーの使用に懐疑的だ。</li><li>技術へのアクセスの欠如 / 外国技術への依存 / 技術が限定されている</li><li>いくつかの国があるため、外国のサプライヤーに依存しています。</li><li>国内資源の欠如 – 各国には天然資源の埋蔵量がありません。例:</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two ways in which nations can improve their water security. [2 + 2]  Award for a valid way and for development/exemplification.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            For example, Improving sanitation so that clean water is accessible for all . Using sustainable practices e.g. rainwater harvesting / using grey water .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>たとえば、すべての人がきれいな水を利用できるように衛生環境を改善することです。持続可能な慣行の使用例:雨水の収集/雑排水の利用。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Minimizing embedded water.</li><li>Changing diets, such as eating less meat – decrease water used to keep livestock.</li><li>Desalination plants/purification systems – increase the quality of water available.</li><li>Increase agricultural efficiency/sustainable agriculture – water-saving irrigation decreases</li><li>the amount of water needed.</li><li>Storing water (dams) – ensure availability of resources.</li><li>Increasing the price of water – will reduce the demand for water.</li><li>International cooperation (transboundary rivers/aquifers).</li><li>Protect watersheds – ensure that pollution and deforestation are limited.</li><li>Raise public awareness – educate people about conservation/protection of water sources.</li><li>Diversification of supply – obtain water from a variety of different/alternative sources.</li><li>– 10 –</li><li>8823 – 5204M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>埋め込み水を最小限に抑えます。</li><li>肉の摂取量を減らすなど、食事を変えることで、家畜の飼育に使用される水を減らします。</li><li>淡水化プラント/浄化システム – 利用可能な水の質を向上させます。</li><li>農業効率の向上/持続可能な農業 – 節水灌漑の削減</li><li>必要な水の量。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a)  (i)   Estimate the percentage of governments globally that have raised</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            pension age. 30 (allow 29–31) (ii) State the policy that has the smallest range of values for the regions. Prevent abuse
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>年金受給年齢。 30 (29 ～ 31 は許可) (ii) 地域の値の範囲が最も小さいポリシーを述べます。虐待を防止する
+                        </div>
+                    </div>
+                    
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two reasons why countries have different policies to manage the challenges of an ageing society. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Allow for each valid reason why there are different policies and for development or exemplification. For example, A more economically developed country would have more money to spend on providing pensions to support the elderly population/policies to increase birth rate/reduce burden on working age group .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>異なるポリシーが存在するそれぞれの正当な理由、および開発または例示を考慮します。たとえば、より経済的に発展した国は、高齢者をサポートするための年金の提供や、出生率を高めるための政策、労働年齢層の負担を軽減するための政策に、より多くの資金を費やすことができるでしょう。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>The culture of the country values old people – reduces the burden on governments.</li><li>Type of government: free market versus state control – some countries have focus on</li><li>private pensions which takes burden off the state.</li><li>Political pressures from different age groups – ageing population may have voting power.</li><li>Different size of ageing population/stages of demographic transition - an ageing</li><li>population is not as much of a challenge in some countries as in others.</li><li>Speed of ageing may differ/starting population age may be lower – where ageing is more</li><li>rapid policies may be more severe/face greater resource constraints.</li><li>Tax structures may be different – broader tax base may spread the cost.</li><li>Different retirement ages – where retirement age is higher there may be less pressure.</li><li>Past policy decisions – past systems e.g. pension schemes may shape direction of</li><li>present/future policies.</li><li>Migration – some countries can increase work force by allowing migration/some countries</li><li>attract ageing population e.g. Spain.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>この国の文化は高齢者を大切にしており、政府の負担を軽減しています。</li><li>政府の種類: 自由市場対国家管理 - 一部の国では、次のことに重点を置いています。</li><li>国の負担を軽減する私的年金。</li><li>さまざまな年齢層からの政治的圧力 – 高齢化人口が投票権を持つ可能性があります。</li><li>さまざまな規模の高齢化人口/人口動態の移行段階 - 高齢化</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain one environmental factor and one political factor that cause internal displacement of people. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Environmental factor For example, Drought in subsistence farming areas families move to the urban areas.
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>環境要因 たとえば、自給自足農業地域の干ばつにより、家族は都市部に移住します。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Natural disasters/hazards (floods, earthquakes, etc.) – causing damage to homes</li><li>Deforestation – increasing the risk of flooding and landslides affecting homes</li><li>Land degradation – reduction in soil fertility due to increased temperature or lack of rainfall</li><li>Water pollution – contamination of water supplies affecting a person’s health</li><li>– 6 –</li><li>2224 – 5207M</li><li>Air pollution – high levels of pollutants affecting a person’s health</li><li>Sea-level rise – inundation of coastal areas affecting homes</li><li>Political factor</li><li>For example, The persecution of minorities means that sub-national groups are</li><li>afraid and flee to safer areas .</li><li>Government policies – forced evictions for people living in illegal settlements</li><li>Terrorism – kidnapping, violence causing people to move to safer areas</li><li>War– conflict involving internal or external groups causing people to move to safer areas</li><li>Political instability – breakdown in public services resulting from a failed state</li><li>Corruption – land grabbing causes people to lose their farmland and to move elsewhere</li><li>– 7 –</li><li>2224 – 5207M</li><li>Global climate – vulnerability and resilience</li><li>2.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>自然災害/災害 (洪水、地震など) – 家屋に損害を与える</li><li>森林破壊 – 住宅に影響を及ぼす洪水や地滑りのリスクの増加</li><li>土地の劣化 - 気温の上昇や降雨量の不足による土壌肥沃度の低下</li><li>水質汚染 – 人の健康に影響を与える水道の汚染</li><li>– 6 –</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a)  Describe the changing distribution of oak–hickory forest.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Moves north/less in south
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>北へ移動/南への移動が少なくなる
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Increases in the northeast</li><li>Decreases in west/central USA/increases in the east</li><li>Covers a larger area</li><li>Becoming more coastal</li><li>Greater amount on the border with Canada</li><li>Less fragmented</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>北東部で増加</li><li>米国西部/中部で減少/東部で増加</li><li>より広いエリアをカバー</li><li>海岸沿いになってきました</li><li>カナダとの国境でより多くの量</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Explain two different reasons for an increase in methane gas emissions.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, development/exemplification that explains the increase in release of methane. For example, increased burning of fossil fuels releases methane and this is due to population growth/industrialization/increased wealth .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>それぞれのケースにおいて、メタン放出の増加を説明する展開/例示。たとえば、化石燃料の燃焼が増加するとメタンが放出されますが、これは人口増加/工業化/富の増加によるものです。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Increased temperatures lead to melting of Arctic permafrost where methane is stored</li><li>.</li><li>Increased landfill – anaerobic decomposition of organic waste releases methane</li><li>More land used for rice farming – methane produced by microbes in the soil.</li><li>Higher numbers of livestock farms – methane produced by ruminants as part of digestive</li><li>processes.</li><li>Leakage from fossil fuel industry – fracking releases methane into atmosphere/mining</li><li>releases methane from coal measures and surrounding rocks</li><li>Deforestation – release of methane by microbes in exposed soils</li><li>Natural sources – volcanoes/deep sea mud volcanoes/ meltwater from glaciers</li><li>Increase traffic e.g. cars/planes/shipping – fuel used releases methane.</li><li>Growth of GMC – the changing diets increase consumption of meat which releases</li><li>methane in production/increase in use of gadgets uses electricity that produces methane</li><li>in production/use of cars.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>気温の上昇により、メタンが貯蔵されている北極の永久凍土が溶ける</li><li>。</li><li>埋め立て地の増加 - 有機廃棄物の嫌気性分解によりメタンが放出される</li><li>米作りに利用される土地の増加 – 土壌中の微生物によってメタンが生成されます。</li><li>畜産場の増加 - 消化器官の一部として反芻動物によって生成されるメタン</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two different ways in which technology is used to reduce the effects of climate change. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Technological strategies can address the reduction of emissions in terms of mitigation or adaptation. In each case, award for a valid method involving technology that is used and for development/exemplification that reduces the effects of climate change. For example, Pumping stations have been built throughout Miami to deal with the flooding caused by sea level rise . Possible strategies include:
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>技術戦略は、緩和または適応という観点から排出量の削減に取り組むことができます。いずれの場合も、使用されているテクノロジーを含む有効な方法、および気候変動の影響を軽減する開発/実証に対して賞を授与されます。たとえば、海面上昇による洪水に対処するために、マイアミ各地にポンプ場が建設されています。考えられる戦略は次のとおりです。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Renewable energy sources – reduces greenhouse gas emissions during energy</li><li>production</li><li>– 8 –</li><li>2224 – 5207M</li><li>Ocean fertilisation – encourage the growth of phytoplankton to absorb carbon dioxide</li><li>Electric vehicles – reduces greenhouse gas emissions due to a lack of combustion</li><li>Carbon capture and storage – removes carbon emissions from the atmosphere</li><li>Sea wall construction – prevents inundation of coastal areas</li><li>Spraying to prevent mosquitos – protects people from the risk of malaria</li><li>Green / cool roofs – reduces the temperatures in settlements</li><li>Cloud seeding – increases the possibility of rainfall</li><li>Early warning systems for natural hazards – people can be evacuated during the onset of</li><li>an extreme weather event</li><li>Improved farming practices – drip irrigation, soil conversation, HYVs</li><li>Communication via the internet/social media – educate people on reducing their carbon</li><li>footprint/coping with the impact from climate change</li><li>Investment in public transport technologies – reduces the amount of vehicles emitted</li><li>greenhouse gases</li><li>– 9 –</li><li>2224 – 5207M</li><li>Global resource consumption and security</li><li>3.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>再生可能エネルギー源 – エネルギー供給時の温室効果ガス排出量の削減</li><li>生産</li><li>– 8 –</li><li>2224 – 5207M</li><li>海洋施肥 - 二酸化炭素を吸収する植物プランクトンの成長を促進します。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(a)  Describe what is meant by resource stewardship.</summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            The responsible/sustainable use of resources/so that they may be available for all / continue to be used into the future .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>リソースの責任ある/持続可能な使用/すべての人が利用できるように/将来にわたって使用され続けること。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>of resources.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>リソースの。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two ways in which economic development may lead to an increase in the availability of energy. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, availability and for explanation/exemplification. For example, There is more money for hi-tech equipment therefore more exploration / exploitation .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>それぞれの場合において、可用性と説明/例示のために。たとえば、ハイテク機器への資金が増えるため、より多くの探査/開発が行われます。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Investment in alternative sources to provide additional ways of generating energy</li><li>The lower cost solar power</li><li>Increased demand for energy so TNCs search for new sources of supply.</li><li>Increased funding to construct infrastructure in order to distribute to more areas</li><li>More funding available to develop smart infrastructure/energy efficient technology that</li><li>consumes less energy</li><li>More funding available to import energy from another country</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>追加のエネルギー生成方法を提供するための代替資源への投資</li><li>太陽光発電のコストが安くなる</li><li>エネルギー需要の増加により、多国籍企業は新たな供給源を探しています。</li><li>より多くの地域に配布するためにインフラストラクチャを構築するための資金を増額</li><li>スマートなインフラストラクチャ/エネルギー効率の高いテクノロジーの開発に利用できる資金が増えています。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) For one named country, explain two factors that negatively affect water security.  </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, explanation/exemplification that is relevant to the named country. For example, (named country Jordan) Growing population increasing the demand for water due to influx of hundreds of thousands of refugees . If no identified place or the place does not suffer from water insecurity or the factors are valid but not applicable to the country maximum of . Max if 2 different countries are stated and factors are valid. Other possible factors include:
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>それぞれの場合において、指定された国に関連する説明/例。たとえば、（ヨルダンという国名）人口の増加により、数十万人の難民の流入により水の需要が増加しています。特定の場所がない場合、またはその場所が水の不安に悩まされていない場合、または要因は有効だが国の最大額には適用されない場合。 2 つの異なる国が指定されており、係数が有効な場合の最大数。他に考えられる要因は次のとおりです。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Poverty – impoverished households have a limited ability to afford water</li><li>Increasing temperatures causing higher rates of evaporation of surface water</li><li>Lower rainfall impacting the supply of water to reservoirs</li><li>Lack of governance coordination/policy - untreated domestic sewage present in potable</li><li>water</li><li>Lack of government investment – inadequate infrastructure to supply water to</li><li>citizens/priority given to some areas of a country but not to other areas in the supply of</li><li>water</li><li>Flooding – pollutants in floodwater contaminate available freshwater sources</li><li>Saltwater intrusion - decreasing the quality of water due to salinization</li><li>Water-intensive commercial agriculture - depletes available freshwater sources</li><li>Privatisation of water supply - increasing the cost of water provision for households</li><li>Damming of rivers upstream – a reduction in the supply of water downstream</li><li>– 10 –</li><li>2224 – 5207M</li><li>Conflict – different groups can contest access to water resulting in one group having</li><li>decreased water security</li><li>– 11 –</li><li>2224 – 5207M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>貧困 – 貧しい世帯は水を買う能力が限られています</li><li>気温の上昇により地表水の蒸発速度が速くなる</li><li>降雨量の減少が貯水池への水の供給に影響を与える</li><li>ガバナンスの調整/政策の欠如 - 未処理の家庭下水が飲料水に存在</li><li>水</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two ways in which voluntary internal migration could limit economic development. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            development/exemplification. For example, Source areas lose workforce/labour market disparities so business finds it difficult to fill vacancies .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>開発/例示。たとえば、ソース地域では労働力と労働市場の格差がなくなるため、企業は欠員を埋めることが困難になります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Source areas lose revenue from taxes - less investment</li><li>Destination areas are overcrowded so services are put under stress – costs of transport,</li><li>education, healthcare.</li><li>Destination areas have employment pressure – unemployment/wasted labour</li><li>supply/growth of informal jobs that do not pay taxes</li><li>Funds are diverted to deal with the migrants</li><li>– 6 –</li><li>2224 – 5209M</li><li>Less spending locally in source regions</li><li>Brain drain – may concentrate skill works in certain regions/urban centres/loss of</li><li>entrepreneurial skills.</li><li>Increased housing costs – affordability for low- and middle-income groups</li><li>– 7 –</li><li>2224 – 5209M</li><li>Global climate – vulnerability and resilience</li><li>2.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>源泉地域は税金からの収入を失い、投資が減少します</li><li>目的地エリアは過密であるため、交通費や交通費などのサービスが圧迫されています。</li><li>教育、医療。</li><li>目的地には雇用圧力がある - 失業/労働力の無駄</li><li>税金を支払わない非公式雇用の供給と成長</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) Explain two geopolitical strategies used to reduce the effects of climate change.   </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            Geopolitical strategies [linked to international relations] can address reduction of emissions, mitigation or adaptation. In each case, award for a valid geopolitical strategy and for development/exemplification of geopolitical strategy that reduces the effects of climate change. For example, Inter-governmental meetings e.g. COP to agree cuts in carbon emissions to reduce global warming .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>[国際関係に関連した]地政学的戦略は、排出量の削減、緩和、または適応に取り組むことができます。いずれの場合も、有効な地政学戦略と、気候変動の影響を軽減する地政学戦略の開発/実践に対して賞を授与されます。たとえば、政府間会議など。 COPは、地球温暖化を抑制するために炭素排出量の削減に同意する。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Carbon trading between governments – EU Emissions Trading System/creates financial</li><li>incentive to reduce emissions.</li><li>– 8 –</li><li>2224 – 5209M</li><li>Carbon offsetting policies – regional regulations of the aviation industry to reduce carbon</li><li>emissions e.g. ICAO</li><li>Multi-government government incentives to plant trees – capture carbon</li><li>Geopolitical strategies to promote renewable energy – EU solar energy strategy.</li><li>Technology transfer/collaboration – sharing expertise and technology partnerships e.g.</li><li>advanced battery development.</li><li>Support for vulnerable countries to overcome effects – financial support for infrastructural</li><li>resilience/green finance to promote investments in sustainable energy in LICs.</li><li>International institutions (IPCC/UN) – reports provide evidence. UN SDG goal 13 to</li><li>reduce emissions</li><li>– 9 –</li><li>2224 – 5209M</li><li>Global resource consumption and security</li><li>3.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>政府間の炭素取引 – EU排出量取引システム/金融の創設</li><li>排出量を削減するインセンティブ。</li><li>– 8 –</li><li>2224 – 5209M</li><li>カーボン・オフセット政策 – 炭素を削減するための航空業界の地域規制</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(b) Suggest two ways in which economic development may lead to an increase in the availability of food. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, and for explanation/exemplification. For example, Advanced/improved technologies e.g. vertical farming lead to increased numbers of harvests per year / yields per hectare .
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>それぞれの場合について、説明/例を示します。たとえば、先進的/改良されたテクノロジー。垂直農業は、年間の収穫数/ヘクタールあたりの収量の増加につながります。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Expansion of agricultural land - GMOs allow for production in previously marginal</li><li>areas/irrigation schemes.</li><li>Expanded trade - importing different types of food from further away is possible.</li><li>Improved farming practices – soil conservation, pest management etc increase food</li><li>production.</li><li>Investment in education and training – improved knowledge and</li><li>skills/technologies/decision making.</li><li>Demand for higher value food with rising incomes – incentivizes farmers.</li><li>Infrastructural development such as storage and transport – increases market</li><li>access/food availability via distribution.</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>農地の拡大 - GMOにより、これまで限界にあった場所での生産が可能になる</li><li>地域/灌漑計画。</li><li>貿易の拡大 - さまざまな種類の食品を遠くから輸入することが可能になります。</li><li>農業慣行の改善 – 土壌保全、害虫管理などにより食料が増加</li><li>生産。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+
+            <details>
+                <summary>(c) For one named country, explain two factors that negatively affect energy security. </summary>
+                <div class="qa-body">
+                    <div class="qa-section">
+                        <div class="qa-label">Ideal Answer Structure</div>
+                        <div class="ideal-answer">
+                            In each case, explanation/exemplification that is relevant to the named country. Max if no country identified or if country not relevant to factors identified. Both factors should relate to the same country. For example, (named country UK) Reduced availability of North Sea oil and gas supplies due to diminishing discoveries/reserves/resource depletion . Other possible factors include:
+                        </div>
+                        <div class="ja-text">
+                            <strong>【日本語訳】</strong><br>それぞれの場合において、指定された国に関連する説明/例。国が特定されない場合、または国が特定された要因に関連しない場合の最大値。両方の要素が同じ国に関係している必要があります。たとえば、(英国という名前の国) 発見/埋蔵量/資源の枯渇の減少による北海の石油とガスの供給の減少。他に考えられる要因は次のとおりです。
+                        </div>
+                    </div>
+                    
+            <div class="qa-section">
+                <div class="qa-label">Alternative Points</div>
+                <div class="alt-answers">
+                    <ul class="premium-list" style="color: #e0e7ff; margin-bottom: 0;">
+                        <li>Disruptions to pathways e.g. pirates</li><li>Political decisions to close gas pipelines/storage facilities – decreases reserves</li><li>Price volatility/market instability - price hikes in oil/gas due to speculation</li><li>Conflict in supply regions e.g. Middle East - reduces supply/increases price</li><li>Climatic factors affecting wind/solar production – intermittent production.</li><li>Population growth/economic development in China – demand outstrips supply</li><li>Natural disasters/hazards – earthquakes disrupt supply chains/cause outages.</li><li>Energy dependence/import reliance – increase supply vulnerability due to disruption.</li><li>Environmental regulations/concerns can constrain production in certain areas/sectors –</li><li>e.g. transition to clean energy sources.</li><li>Energy poverty – inadequate access to modern energy sources for certain sections of</li><li>society</li><li>– 10 –</li><li>2224 – 5209M</li><li>Limited domestic resources/narrow energy mix – e.g. South Sudan</li><li>Economic issues result in lack of investment in infrastructure/ability to afford some forms</li><li>of energy – hinders ability to meet energy needs.</li><li>Rapidly growing economy – surge in energy demand that cannot be met.</li><li>Cybersecurity threats – can disrupt supplies and cause blackouts.</li><li>Global climate change reduces water supplies – impacts on availability of HEP</li><li>– 11 –</li><li>2224 – 5209M</li>
+                    </ul>
+                </div>
+                <div class="ja-text">
+                    <strong>【日本語訳】</strong><br>
+                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                        <li>経路の中断 例:海賊</li><li>ガスパイプライン/貯蔵施設を閉鎖するという政治的決定 - 埋蔵量が減少</li><li>価格の変動/市場の不安定 - 投機による石油/ガスの価格上昇</li><li>供給地域における紛争 例:中東 - 供給の減少/価格の上昇</li><li>風力/太陽光発電に影響を与える気候要因 - 断続的な発電。</li>
+                    </ul>
+                </div>
+            </div>
+            
+                </div>
+            </details>
+            
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: Predictions -->
+        <section id="tab4" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>🔮 TZ2 English Predictions & Trends</h2>
+                </div>
+                
+                <div class="pred-tier">
+                    <div class="tier-icon">🔥</div>
+                    <div class="tier-content">
+                        <h3>10-Mark Essay Predictions (Choose One)</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">
+                            Expect essay questions to focus heavily on "Evaluation" of complex, intertwined systems rather than isolated definitions. Here are the top possibilities:
+                        </p>
+                        <ul class="premium-list">
+                            <li><strong>Possibility A (The WEF Nexus Focus):</strong> <em>"Evaluate the impact of changing global diets on the Water-Energy-Food Nexus."</em> or <em>"To what extent does a growing middle class threaten global resource security?"</em><br>
+                            <span style="color: #94a3b8; font-size: 0.85rem;">Why: Nexus is frequently tested, and the "nutrition transition" (more meat/dairy) is a very specific, high-yield concept.</span></li>
+                            
+                            <li><strong>Possibility B (Climate Strategies Focus):</strong> <em>"Evaluate the effectiveness of mitigation versus adaptation strategies in responding to climate change."</em> or <em>"To what extent are corporate strategies more effective than civil society in reducing greenhouse gas emissions?"</em><br>
+                            <span style="color: #94a3b8; font-size: 0.85rem;">Why: Recent exams have moved away from "what causes climate change" towards evaluating "who solves it best" (Power/Scale concepts).</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pred-tier">
+                    <div class="tier-icon">⚡</div>
+                    <div class="tier-content">
+                        <h3>Short-Answer Predictions (2-6 Marks)</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">
+                            These questions require highly specific geographic terminology. Do not waste time writing essays; use bullet points or direct logic chains.
+                        </p>
+                        <ul class="premium-list">
+                            <li><strong>Feedback Loops:</strong> <em>"Explain the positive feedback loop associated with either the albedo effect or permafrost melting."</em> (Use the exact 4-step logic chain from Tab 1).</li>
+                            <li><strong>Circular Economy:</strong> <em>"Distinguish between a linear economy and a circular economy."</em> (Take-make-dispose vs Cradle-to-cradle, use e-waste as an example).</li>
+                            <li><strong>Forced Migration:</strong> <em>"Explain two reasons why forced migration increases the risk of human trafficking."</em> (Desperation, reliance on illegal smugglers, confiscation of documents).</li>
+                            <li><strong>Demographic Dividend:</strong> <em>"Explain two economic benefits of a demographic dividend."</em> (Larger tax base, increased female workforce participation).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
